@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusBite Pitch Cue</title>
+<meta name="claude:search" content="A dark presenter console for a two-person CampusBite pitch deck. It shows the slide on the projector, the next slide, and the speaker script one line at a time, with a countdown timer, pace badge, speaker handoff cues and prepared answers to likely questions, the deck's original speaker notes, and a real clock for the time slot. Like a teleprompter or PowerPoint presenter view, with editable notes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+/* Presenter console. Left = what the room sees (current slide, next slide, slide map). Right = the script, one line lit at a time.
+   Dark on purpose: it is read next to a projector. Colours come from the deck's CampusBite blue. */
+:root {
+  --bg: #0e1a24;
+  --panel: #152635;
+  --line: #233b50;
+  --fg: #eef3f6;
+  --muted: #93a8b8;
+  --accent: #7cc0e6;       /* the deck's blue, lifted for a dark background */
+  --accent-ink: #08202f;
+  --accent-wash: rgba(124,192,230,.13);
+  --good: #8fcfae;
+  --warn: #e8b766;
+  --over: #ec8a72;
+  --font-read: "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif;
+  --font-head: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --script-size: 26px;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-read); font-size: 15px; margin: 0; }
+.app { height: 100%; display: grid; grid-template-rows: auto 1fr; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px 16px; gap: 12px; box-sizing: border-box; }
+
+/* ---------- top bar ---------- */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 10px 16px; background: var(--panel); border-radius: 10px; }
+.where { min-width: 0; flex: 1 1 260px; }
+.where .k { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.where .t { font-family: var(--font-head); font-size: 19px; font-weight: 600; line-height: 1.25; margin-top: 2px; text-wrap: balance; }
+.who { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--line); white-space: nowrap; }
+.who .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--sp, var(--accent)); }
+.who small { font-weight: 400; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
+.clock { display: flex; align-items: baseline; gap: 14px; font-variant-numeric: tabular-nums; }
+.left { font-size: 40px; font-weight: 700; line-height: 1; }
+.left.over { color: var(--over); }
+.left small { font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.sub { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.pace { font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--line); color: var(--fg); white-space: nowrap; }
+.pace.good { background: rgba(143,207,174,.16); color: var(--good); }
+.pace.warn { background: rgba(232,183,102,.18); color: var(--warn); }
+.pace.bad { background: rgba(236,138,114,.2); color: var(--over); }
+.tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+button, select { font: inherit; color: var(--fg); background: var(--line); border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; font-size: 14px; }
+button:hover, select:hover { background: #2e4b63; }
+button:focus-visible, select:focus-visible, .chip:focus-visible, .ln:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+button.primary:hover { background: #9bd0ee; }
+
+/* ---------- main ---------- */
+.main { display: grid; grid-template-columns: minmax(300px, 38%) 1fr; gap: 14px; min-height: 0; overflow: hidden; }
+.side { display: flex; flex-direction: column; gap: 12px; min-width: 0; overflow-y: auto; }
+.label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; }
+.label .live { color: var(--accent); }
+.shot { position: relative; border-radius: 8px; overflow: hidden; background: #fff; aspect-ratio: 16/9; max-width: 100%; box-shadow: 0 0 0 1px var(--line); }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shot .num { position: absolute; left: 8px; top: 8px; background: rgba(14,26,36,.88); color: var(--fg); font-weight: 700; font-size: 14px; padding: 3px 9px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+.now-shot { box-shadow: 0 0 0 2px var(--accent); }
+.next-row { display: grid; grid-template-columns: 44% 1fr; gap: 12px; align-items: start; }
+.next-row .tt { font-family: var(--font-head); font-size: 15px; line-height: 1.35; color: var(--muted); }
+.next-row .tt b { display: block; font-family: var(--font-read); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+.map { display: grid; gap: 4px; }
+.chip { height: 30px; border-radius: 5px; background: var(--line); color: var(--muted); font-size: 12px; font-weight: 700; display: grid; place-items: center; cursor: pointer; border: 0; padding: 0; font-variant-numeric: tabular-nums; box-shadow: inset 0 -3px 0 var(--sp, transparent); }
+.chip.done { background: #2b4860; color: var(--fg); }
+.chip.cur { background: var(--accent); color: var(--accent-ink); }
+.chip.q { font-size: 11px; }
+.chip.q:not(.cur) { background: #1b3042; }
+.legend { display: flex; gap: 14px; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.keys { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+.keys kbd { font-family: inherit; font-size: 11.5px; background: var(--line); color: var(--fg); padding: 1px 6px; border-radius: 4px; }
+
+/* ---------- script ---------- */
+.script { background: var(--panel); border-radius: 10px; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.sbar { padding: 12px 18px 10px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+.budget { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.budget i { display: block; height: 100%; width: 0; background: var(--good); transition: width .4s linear; }
+.budget i.warn { background: var(--warn); } .budget i.bad { background: var(--over); }
+.lines { overflow-y: auto; padding: 18px 22px 40vh; scroll-behavior: smooth; flex: 1; min-height: 260px; }
+@media (prefers-reduced-motion: reduce) { .lines { scroll-behavior: auto; } .budget i { transition: none; } }
+.ln { font-size: var(--script-size); line-height: 1.45; padding: 10px 14px; margin: 0 0 6px; border-radius: 8px; color: var(--muted); cursor: pointer; max-width: 46em; display: grid; grid-template-columns: 2.1em 1fr; gap: 0 .35em; }
+.ln.read { color: #5f7486; }
+.ln.cur { color: var(--fg); background: var(--accent-wash); box-shadow: inset 4px 0 0 var(--accent); }
+.ln .q { font-size: .6em; font-weight: 700; color: var(--accent); letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: 2px; }
+.ln .no { font-size: .7em; font-weight: 700; color: var(--muted); padding-top: .32em; font-variant-numeric: tabular-nums; }
+.ln.cur .no { color: var(--accent); }
+.ln .tx { min-width: 0; }
+.qhead { font-family: var(--font-head); font-size: calc(var(--script-size) * 1.05); font-weight: 600; margin: 0 0 14px; padding: 0 14px; max-width: 40em; }
+.qhead small { display: block; font-family: var(--font-read); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+.cue { margin: 14px 0 0; padding: 14px 16px; border-radius: 8px; border: 2px dashed var(--accent); color: var(--accent); font-weight: 700; font-size: calc(var(--script-size) * .74); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cue img { width: 132px; border-radius: 4px; flex: none; background: #fff; }
+.cue.handoff { border-color: var(--sp); color: var(--sp); }
+.linkbtn { display: inline-block; margin: 4px 0 12px 14px; color: var(--accent-ink); background: var(--accent); font-weight: 700; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 15px; }
+.flash { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); transform: translateX(-50%); background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 20px; padding: 12px 22px; border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.4); z-index: 20; }
+.flash.handoff { background: var(--sp); }
+.orig { margin: 18px 0 0; padding: 12px 16px 14px; border-radius: 8px; background: rgba(255,255,255,.035); border: 1px solid var(--line); max-width: 46em; }
+.orig summary { cursor: pointer; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.orig p { font-size: calc(var(--script-size) * .66); line-height: 1.5; color: #b9c7d2; margin: 10px 0 0; }
+.navbtns { display: flex; gap: 8px; }
+.navbtns button { flex: 1; padding: 12px; font-size: 16px; font-weight: 700; }
+.qlist { display: grid; gap: 4px; }
+.qlist button { text-align: left; padding: 8px 10px; font-size: 14px; line-height: 1.3; display: grid; grid-template-columns: 2.2em 1fr auto; gap: 6px; align-items: baseline; }
+.qlist button.cur { background: var(--accent); color: var(--accent-ink); }
+.qlist button b { font-variant-numeric: tabular-nums; }
+.qlist button i { font-style: normal; font-size: 12px; color: var(--sp); }
+.qlist button.cur i { color: var(--accent-ink); }
+.slotclock { font-size: 13px; color: var(--fg); margin-top: 2px; }
+.slotclock.warn { color: var(--warn); } .slotclock.bad { color: var(--over); }
+.confirm { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--warn); }
+
+/* ---------- editor ---------- */
+.estatus { margin: 10px 18px 0; padding: 8px 12px; border-radius: 8px; font-size: 14px; background: var(--line); }
+.estatus.good { background: rgba(143,207,174,.16); color: var(--good); }
+.estatus.warn { background: rgba(232,183,102,.18); color: var(--warn); }
+body.editing #btnEdit { background: var(--accent); color: var(--accent-ink); }
+body.editing .lines { padding-bottom: 24px; }
+.editor { display: grid; gap: 14px; padding-bottom: 20px; }
+.ed-head { display: grid; gap: 6px; }
+.ed-lab { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.editor input, .editor textarea, .editor select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; box-sizing: border-box; }
+.editor input:focus, .editor textarea:focus, .editor select:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+.ed-title { font-family: var(--font-head); font-size: 20px; }
+.ed-who { max-width: 220px; }
+.ed-row { display: grid; grid-template-columns: 2.1em 1fr auto; gap: 8px; align-items: start; }
+.ed-row .no { font-weight: 700; color: var(--muted); padding-top: 10px; }
+.ed-col { display: grid; gap: 6px; min-width: 0; }
+.ed-tag { font-size: 13px; color: var(--accent) !important; }
+.ed-text { font-size: 18px; line-height: 1.45; resize: vertical; overflow: hidden; min-height: 3em; }
+.ed-btns { display: flex; flex-direction: column; gap: 4px; }
+.ed-btns button { padding: 6px 10px; font-size: 13px; }
+.ed-btns button:disabled { opacity: .35; cursor: default; }
+button.danger:hover { background: rgba(236,138,114,.3); }
+.ed-add { justify-self: start; }
+.ed-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.ed-hint { font-size: 13px; color: var(--muted); flex: 1 1 260px; }
+
+@media (max-width: 860px) {
+  .app { height: auto; }
+  .main { grid-template-columns: 1fr; overflow: visible; }
+  .lines { max-height: 70vh; }
+  .next-row { grid-template-columns: 40% 1fr; }
+  .left { font-size: 32px; }
+  :root { --script-size: 21px; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="bar">
+    <div class="where">
+      <div class="k" id="kicker">Slide 1</div>
+      <div class="t" id="title"></div>
+    </div>
+    <div class="who" id="who"><span class="dot"></span><span><small>Speaking</small> <span id="whoName"></span></span></div>
+    <div class="clock">
+      <div class="left" id="left">8:00<small>left</small></div>
+      <div class="sub"><span id="elapsed"></span><div class="slotclock" id="slotclock" hidden></div></div>
+    </div>
+    <div class="pace" id="pace">Not started</div>
+    <div class="tools">
+      <button class="primary" id="btnGo" type="button">Start</button>
+      <label class="sr" for="len" hidden>Talk length</label>
+      <select id="len" aria-label="Talk length"></select>
+      <button id="btnEdit" type="button">Edit notes</button>
+      <button id="btnSmaller" type="button" aria-label="Smaller text">A−</button>
+      <button id="btnBigger" type="button" aria-label="Bigger text">A+</button>
+      <button id="btnFull" type="button">Full screen</button>
+      <button id="btnReset" type="button">Reset</button>
+      <span class="confirm" id="confirm" hidden>Reset timer and go to slide 1? <button id="yes" type="button">Reset</button><button id="no" type="button">Cancel</button></span>
+    </div>
+  </header>
+
+  <main class="main">
+    <aside class="side">
+      <div>
+        <div class="label"><span class="live">On the projector now</span><span id="nowLabel">Slide 1</span></div>
+        <div class="shot now-shot"><img id="nowImg" alt="Current slide"><span class="num" id="nowNum">1</span></div>
+      </div>
+      <div id="qbox" hidden>
+        <div class="label"><span class="live">Professor's question? Click the closest one</span></div>
+        <div class="qlist" id="qlist"></div>
+      </div>
+      <div id="nextbox">
+        <div class="label"><span>Up next</span></div>
+        <div class="next-row">
+          <div class="shot"><img id="nextImg" alt="Next slide"><span class="num" id="nextNum">2</span></div>
+          <div class="tt" id="nextTitle"></div>
+        </div>
+      </div>
+      <div>
+        <div class="label"><span>Jump to slide</span><span id="mapTime"></span></div>
+        <div class="map" id="map"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="navbtns"><button id="btnBack" type="button">◀ Back</button><button id="btnNext" type="button" class="primary">Next line ▶</button></div>
+      <div class="keys">
+        <kbd>Space</kbd> or <kbd>→</kbd> next line &nbsp; <kbd>←</kbd> back a line &nbsp; <kbd>P</kbd> pause<br>
+        <kbd>]</kbd> next slide or question &nbsp; <kbd>[</kbd> previous<br>
+        Click any line to jump to it. The lit line is where you are. In Q&amp;A, click the question you were asked.
+      </div>
+    </aside>
+
+    <section class="script" aria-label="Speaker notes">
+      <div class="sbar">
+        <div class="label" style="margin:0"><span id="slideBudget"></span><span id="lineCount"></span></div>
+        <div class="budget"><i id="budgetFill"></i></div>
+      </div>
+      <div class="estatus" id="editStatus" hidden></div>
+      <div class="lines" id="lines" tabindex="-1"></div>
+    </section>
+  </main>
+</div>
+<div class="flash" id="flash" hidden></div>
+
+<script>
+// ================= settings: change these for another talk =================
+const CONFIG = {
+  id: "campusbite",                 // keeps this page's saved state apart from other cue pages
+  defaultMinutes: 8,                // talk length target (Q&A is timed separately)
+  speakers: { "Ryleigh": "#f2a07b", "Henry": "#8fd6b3" },
+  imageDir: "slides/",
+  slot: { start: "9:00", end: "9:12" },   // your presentation time slot, shown as a real clock when it's close
+};
+const DEFAULT_SCRIPT = [{"n": 1, "who": "Ryleigh", "kicker": "Title", "title": "CampusBite", "lines": [{"t": "Hi everyone. I'm Ryleigh Ward, and this is Henry Seltzer."}, {"t": "Imagine leaving a late class and finding out the campus café still has a chicken bowl you can pick up for four dollars."}, {"t": "You know exactly what dinner will cost before you even walk over."}, {"t": "That's the idea behind CampusBite: discounted meals from food campus dining has already made."}], "notes": ["Imagine leaving a late class and finding out the campus café still has a chicken bowl you can pick up for four dollars. You know exactly what dinner will cost before you walk over. That’s the idea behind CampusBite."]}, {"n": 2, "who": "Ryleigh", "kicker": "Our purpose", "title": "A lower-cost dinner from food that's already cooked", "lines": [{"t": "Our purpose is simple. We want to give students a lower-cost dinner option, using food that campus kitchens have already prepared."}, {"tag": "For students", "t": "Students can see what's available nearby and decide whether it fits tonight's budget."}, {"tag": "For campus dining", "t": "Dining locations can offer their extra portions for a short pickup window after the regular meal rush."}, {"t": "So the student saves money, and food that's already been cooked gets eaten instead of thrown out."}], "notes": []}, {"n": 3, "who": "Ryleigh", "kicker": "Why campus", "title": "Why test this on campus?", "lines": [{"t": "So why start on a college campus?"}, {"tag": "The need", "t": "First, the need. In 2025, 42 percent of U.S. college students experienced food insecurity."}, {"tag": "The supply", "t": "Second, the supply. In 2023, there were 73.9 million tons of surplus food across the U.S. food system."}, {"t": "Campus dining sits right where those two problems meet: students who need cheaper meals, and kitchens that sometimes cook more than they serve."}, {"t": "At Elon, the first question is how many extra portions a dining location could regularly offer. If that number is steady, the rest of the idea can work."}, {"t": "Henry's going to show you how a student actually gets dinner."}], "notes": ["After 73.9 million tons in 2024, about 29% of U.S. food supply went unsold or uneaten"]}, {"n": 4, "who": "Henry", "kicker": "How it works", "title": "How a student gets dinner", "link": {"label": "Open the prototype", "href": "https://think2980.github.io/campusbite/"}, "lines": [{"t": "Thanks, Ryleigh. It works in two steps."}, {"tag": "Post", "t": "First, dining staff post the item, the price, and the number of portions they have."}, {"tag": "Reserve and pick up", "t": "Then a student reserves and pays, and shows the confirmation at the counter to pick it up."}, {"t": "There's no surprise bag and no guessing. You see the exact meal before you pay."}, {"tag": "Point at the QR code", "t": "If you want to try it, scan the QR code. That's our working prototype, and it shows what CampusBite could look like across five campus locations."}], "notes": []}, {"n": 5, "who": "Henry", "kicker": "Market", "title": "The first market is Elon", "lines": [{"t": "The broad audience is big. There were 15.4 million U.S. undergraduates in fall 2022."}, {"t": "But we're starting here. Elon has 5,987 undergraduates this year."}, {"t": "Pickup times and location narrow that down, because a meal only helps if you can get to the counter during the window."}, {"t": "The student we want first is someone already walking past the pickup location who would otherwise pay out of pocket for dinner."}, {"t": "Our pilot target is 40 buyers. That's about 0.7 percent of Elon undergraduates."}, {"t": "And we'd start with one location, not five. If students miss pickups, we can tell whether the problem is the timing, the location, or the offer itself."}, {"t": "Ryleigh will walk you through how we'd find those first 40."}], "notes": ["“The student I’d want to reach first is someone who’s already walking past the pickup location and would otherwise pay out of pocket for dinner. The prototype shows what CampusBite could look like across five locations, but I’d start with one counter. That way, if students miss pickups, we can figure out whether the issue is the timing, the location, or the offer itself.”"]}, {"n": 6, "who": "Ryleigh", "kicker": "Go to market", "title": "Reaching the first 40 buyers", "lines": [{"tag": "Start where dinner decisions happen", "t": "We'd put a QR code near the participating café and share the first pickup window in student group chats. A sign at the counter reaches students right when they're thinking about food."}, {"tag": "Give students a reason to return", "t": "Students can opt in to alerts from the location they like, and we'd only send an alert when staff actually post a meal. No spam."}, {"tag": "Measure which channel works", "t": "Every QR code and group-chat link would be different, so we can see which one leads to real pickups."}, {"t": "The number I care about most is repeat buyers. How many students come back for a second order tells us more than how many people scanned a sign."}, {"t": "So we'd judge the campaign by completed pickups and repeat orders."}], "notes": ["“I’d start by putting a QR code at the participating counter and sharing the first pickup window in student group chats. I’d use a different link for each so I could see which one leads to actual pickups. The most interesting number to me would be how many students come back for a second order. That tells me more than how many people scanned a sign.”", "I’d start with students who already pass the café, especially anyone buying meals outside a meal plan. A sign at the counter reaches them right when they’re thinking about food. I’d judge the campaign by completed pickups and repeat orders."]}, {"n": 7, "who": "Ryleigh", "kicker": "Competition", "title": "What makes CampusBite different?", "lines": [{"t": "So what makes CampusBite different?"}, {"tag": "Too Good To Go", "t": "Too Good To Go is the easiest comparison, and it proves surplus pickup already works. You get discounted food with a pickup window. The trade-off is that the bag's exact contents can vary."}, {"tag": "CampusBite", "t": "With CampusBite, you see the exact meal and the discounted price before you pay. A chicken bowl, a side of vegetables, or a frozen pack you'd need to cook."}, {"t": "That detail matters. If you live in a dorm with only a microwave, it changes what you'd buy."}, {"t": "Our trade-off is real too: what's available depends on that evening's surplus."}, {"tag": "Regular campus dining", "t": "And if you already have a meal swipe, regular dining may still be the better choice. We're aiming at the student paying out of pocket."}, {"t": "Henry will cover what we've done so far and how we'd test it."}], "notes": ["Too Good To Go already shows how surplus pickup can work. CampusBite focuses on one decision a student makes after class. Is there something I actually want to eat, at a campus counter I can reach tonight? A meal swipe can still be the better choice for someone who already has one.", "“Too Good To Go is probably the easiest comparison because students may already understand the idea of buying surplus food at a discount. With CampusBite, I could open a listing and see that it’s specifically a chicken bowl, a side of vegetables, or a frozen pack I’d need to cook. That detail matters. If I live in a dorm with only a microwave, it changes what I’d buy.”", "Source: Too Good To Go, https://www.toogoodtogo.com/en-us/how-does-the-app-work"]}, {"n": 8, "who": "Henry", "kicker": "Traction and test", "title": "From student outreach to paid pickups", "lines": [{"tag": "Work so far", "t": "So far, we've developed the pickup concept, circulated a student survey through campus networks, and built the prototype you just saw."}, {"t": "The question now is whether students will actually pay and pick up a meal on time, during a real closing shift."}, {"tag": "Four-week test", "t": "So we'd invite one dining location to offer up to 10 portions per service day, five days a week, for four weeks. That's 200 portions."}, {"t": "We'd track what gets posted, what actually gets picked up, and how many buyers come back."}, {"tag": "Decision to expand", "t": "Our bar for expanding is 160 of those 200 portions collected, so 80 percent, and at least 10 of our 40 buyers coming back for a second order."}, {"t": "If supply is irregular, or staff find posting too time-consuming, we'd fix the process before adding a second location."}], "notes": ["“So far, I’ve circulated a student survey and built the prototype you just saw. The next thing I need to learn is whether this works during an actual closing shift. I’d ask one dining manager to track how many portions are available and when staff could post them. During the four-week test, I’d track what gets posted, what actually gets picked up, and how many buyers return.”", "I’ve shared the idea through student groups. The question now is whether students will actually pay and pick up a meal on time. I’d track portions posted, completed pickups and repeat buyers. If the supply is irregular or staff find posting too time-consuming, I’d change the process before adding a second location."]}, {"n": 9, "who": "Henry", "kicker": "Business model", "title": "How CampusBite would earn money", "lines": [{"t": "The easiest way to explain the money is to go back to that four-dollar bowl."}, {"t": "With a 15 percent fee, the dining partner keeps $3.40 and CampusBite earns 60 cents."}, {"t": "If each order costs us about 20 cents to process and support, that leaves 40 cents toward fixed costs."}, {"tag": "Year 1", "t": "Year one is just the pilot: 160 orders, $640 in meal sales, $96 to us, and an operating loss of $436."}, {"tag": "Years 2 and 3", "t": "Years two and three assume more orders, 1,600 and then 4,800. By year three, the model reaches a small positive result of $320."}, {"t": "To be clear, these are illustrative numbers, not sales we've made, and they leave out founder pay and taxes."}, {"t": "That's exactly why the pilot matters. It tells us whether students come back often enough for a bigger rollout to make sense. Before expanding, we'd replace these with real payment and support costs."}, {"t": "Ryleigh's going to tell you who would run it."}], "notes": ["“The easiest way to explain the numbers is to go back to the four-dollar bowl. With the proposed 15% fee, the dining partner would receive $3.40 and CampusBite would receive 60 cents. If each order costs us 20 cents to process and support, that leaves 40 cents toward fixed costs. At 160 pickups, that’s only $64 toward a $500 pilot. The reason to fund those four weeks is to learn whether students come back often enough for a larger rollout to make sense.”", "On a four-dollar bowl, the dining partner would keep three dollars and forty cents and CampusBite would earn sixty cents. After twenty cents in assumed costs, forty cents would help cover overhead. Year one is just the pilot. Later years assume higher order volumes, so these figures are examples, not sales we’ve made. Before expanding, I’d get actual payment-processing and support costs."]}, {"n": 10, "who": "Ryleigh", "kicker": "Team", "title": "Who would run the pilot?", "lines": [{"t": "So who would actually run the pilot?"}, {"tag": "Ryleigh", "t": "I'd lead the student side. I'm an Elon Innovation Scholar studying marketing and finance, and I've already used campus networks for outreach."}, {"t": "I'd recruit the first buyers, watch students try the site to see where they get confused, track purchases, and review costs."}, {"tag": "Henry", "t": "Henry brings years of experience in dining hospitality."}, {"t": "He'd work with dining partners to agree on pricing, pickup windows, and the handoff with staff, because he knows what's realistic in a kitchen at closing."}, {"t": "Between the two of us, we cover both sides of the counter."}], "notes": ["I can lead the student side because I’m at Elon and have already used campus networks for outreach. My marketing and finance coursework helps me think about both getting people to try it and whether the numbers work. The partner I need is someone who knows what happens in the kitchen at closing.", "“As an Elon student, I can lead the student side of the test. I can recruit the first buyers, watch someone try the website, and find out where they get confused. My marketing and finance background also helps me track how students hear about it and what each order earns. The person I’d need alongside me is a dining manager who knows what’s realistic for the staff at closing.”"]}, {"n": 11, "who": "Ryleigh", "kicker": "The ask", "title": "Help launch a four-week Elon pilot", "lines": [{"t": "Here's what we're asking for."}, {"tag": "1 dining location", "t": "First, one dining location: a dining hall or meal-exchange spot willing to test one pickup window per service day."}, {"tag": "$500 in pilot support", "t": "Second, $500 in pilot support: $250 for setup and tracking, $150 for pickup materials, and $100 for student outreach."}, {"t": "The first step is an introduction to one Elon dining manager who can review the pickup plan with us. We'd walk through a closing shift together and choose one pickup window worth testing."}, {"t": "Four weeks later, we'd come back with three things: how many meals students picked up, how many came back, and whether the staff want to keep doing it."}, {"t": "That tells us whether a second location makes sense. Thank you, and we're happy to take your questions."}], "notes": ["“I’m asking for $500 in pilot support and an introduction to one Elon dining manager. The first thing I’d do is walk through a closing shift with them and choose one pickup window worth testing. Four weeks later, I’d want to show you how many portions students picked up, how many people came back, and whether the staff would choose to do it again.”", "I’m asking for an introduction to one Elon dining manager and five hundred dollars in pilot support. After four weeks, I’d bring back three things: how many meals students picked up, how many people came back and whether dining staff want to keep doing it. That would tell us whether a second location makes sense."]}, {"disc": true, "who": "Henry", "kicker": "Q&A", "title": "What did your student survey show?", "lines": [{"tag": "Fill in before 9:00", "t": "Our survey got ___ responses, and ___ percent said they would buy a discounted dinner from a campus location."}, {"t": "That told us there's interest, but saying yes on a survey isn't the same as paying and showing up on time."}, {"t": "That's why the pilot measures real behavior: paid pickups and repeat buyers, not sign-ups."}]}, {"disc": true, "who": "Ryleigh", "kicker": "Q&A", "title": "Won't students just wait for the discount instead of paying full price?", "lines": [{"t": "We thought about that. CampusBite only lists surplus, after the regular meal rush, so you can't count on it."}, {"t": "Some nights there may be nothing, there are only a few portions, and you don't know what the meal will be until staff post it."}, {"t": "If you want a specific dinner at dinnertime, you still buy it at the normal price."}, {"t": "And during the pilot, we'd ask the dining manager whether regular sales at that location changed, so we'd know rather than guess."}]}, {"disc": true, "who": "Henry", "kicker": "Q&A", "title": "Why does dining need you? Couldn't they post leftovers on Instagram?", "lines": [{"t": "They could post that food is available, but that doesn't handle the hard part."}, {"t": "CampusBite lets a student reserve and pay before walking over, and staff just check a confirmation at the counter. Nobody has to hold food for people who never show up."}, {"t": "It also tracks what was posted, what was picked up, and who came back, which is how dining would know if it's worth continuing."}, {"t": "And we do the student side: the signs, the group chats, and the alerts."}]}, {"disc": true, "who": "Henry", "kicker": "Q&A", "title": "Sixty cents an order is tiny. Is this a real business?", "lines": [{"t": "At one location, no, and we say that on the slide: year three is only about $320 in our model."}, {"t": "The business case depends on more locations and more campuses. There were 15.4 million U.S. undergraduates in 2022, and the same surplus problem exists at most of their schools."}, {"t": "Before we scale, the pilot has to prove the per-order costs stay low and students come back."}, {"t": "If the 15 percent fee doesn't hold up, another option we'd test is a flat monthly fee for the dining location."}]}, {"disc": true, "who": "Ryleigh", "kicker": "Q&A", "title": "What's your biggest risk?", "lines": [{"t": "Supply. If a location doesn't have steady extra portions, or staff don't have time to post them at closing, nothing else matters."}, {"t": "That's why the pilot starts with one location and why the first thing we do is walk through a closing shift with the dining manager."}, {"t": "The second risk is students missing pickups, and one location lets us tell whether it's the timing, the place, or the offer."}]}, {"disc": true, "who": "Ryleigh", "kicker": "Q&A", "title": "What stops Too Good To Go from doing this at Elon?", "lines": [{"t": "Honestly, nothing technical. Their model proves surplus pickup works."}, {"t": "Our advantage is focus. We show the exact meal instead of a surprise bag, we work directly with campus dining, and we reach students where they already are: at the counter and in their group chats."}, {"t": "A big app isn't going to walk a closing shift with one Elon dining manager. We are."}]}, {"disc": true, "who": "Henry", "kicker": "Q&A", "title": "How did you pick $4 and a 15 percent fee?", "lines": [{"t": "Four dollars is an example to show the math, not a fixed price. The dining partner sets the actual price."}, {"t": "Fifteen percent is our proposed fee. On a four-dollar meal, dining keeps $3.40 and we get 60 cents."}, {"t": "Agreeing on pricing is part of my role with the dining partner, and the pilot will show whether students buy at that price."}]}, {"disc": true, "who": "Ryleigh", "kicker": "Q&A", "title": "Why those targets: 160 of 200 portions and 10 of 40 buyers returning?", "lines": [{"t": "They're decision points, not forecasts."}, {"t": "If 80 percent of posted portions get picked up, the supply and the timing work."}, {"t": "If at least a quarter of buyers come back for a second order, it's a habit, not just curiosity."}, {"t": "If we hit both, adding a second location makes sense. If not, we fix the process first."}]}, {"disc": true, "who": "Henry", "kicker": "Q&A", "title": "How will you spend the $500?", "lines": [{"t": "$250 for setup and tracking, $150 for pickup materials like signs and QR codes, and $100 for student outreach."}, {"t": "Our costs are low on purpose. The goal of the money is to learn whether this works, not to build out a big app first."}]}, {"disc": true, "who": "Henry", "kicker": "Q&A", "title": "What about food safety and liability?", "lines": [{"tag": "Honest answer", "t": "The food stays with the dining location until pickup, so it follows their existing food-handling rules."}, {"t": "That's one of the first things we'd confirm with the dining manager before the pilot starts."}]}, {"disc": true, "who": "Ryleigh", "kicker": "Q&A", "title": "What happens if the pilot misses its targets?", "lines": [{"t": "Then we learn why before we spend more. Because it's one location, we can tell whether the problem was the timing, the location, or the offer."}, {"t": "We'd adjust and test again rather than expand."}]}];
+// ===========================================================================
+
+let SCRIPT = DEFAULT_SCRIPT;
+const KEY = k => "cue-" + CONFIG.id + "-" + k;
+const words = s => s.trim() ? s.trim().split(/\s+/).length : 0;
+const pad = n => String(n).padStart(2, "0");
+let TALK, FLAT, TOTAL_WORDS, HOLD;
+let totalSec = CONFIG.defaultMinutes * 60;
+let editing = false, draft = null, artifactApi = null;
+const spColor = who => CONFIG.speakers[who] || "var(--accent)";
+const img = n => CONFIG.imageDir + pad(Math.max(1, Math.min(n, HOLD))) + ".jpg";
+const qIndex = si => SCRIPT.slice(0, si + 1).filter(s => s.disc).length;   // 1-based number among Q&A items
+
+function rebuild() {
+  TALK = SCRIPT.filter(s => !s.disc).length;
+  HOLD = Math.max(...SCRIPT.filter(s => !s.disc).map(s => s.n), 1);   // last real slide stays up during Q&A
+  FLAT = []; let cum = 0;
+  SCRIPT.forEach((s, si) => s.lines.forEach((l, li) => { FLAT.push({ si, li, t: l.t, start: cum, disc: !!s.disc }); if (!s.disc) cum += words(l.t); }));
+  TOTAL_WORDS = Math.max(1, cum);
+}
+rebuild();
+const secAt = w => (w / TOTAL_WORDS) * totalSec;
+const slideStartW = si => (FLAT.find(f => f.si === si) || { start: TOTAL_WORDS }).start;
+const slideEndW = si => si + 1 < TALK ? slideStartW(si + 1) : TOTAL_WORDS;
+const projectorSlide = si => SCRIPT[si].disc ? HOLD : SCRIPT[si].n;
+const st = { pos: 0, running: false, acc: 0, since: 0, talkMs: null };
+let size = 26;
+const $ = id => document.getElementById(id);
+const fmt = ms => { const s = Math.round(Math.abs(ms) / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+const elapsedMs = () => st.acc + (st.running ? Date.now() - st.since : 0);
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem(KEY("state")) || "null"); } catch { return null; } },
+  set() { try { localStorage.setItem(KEY("state"), JSON.stringify({ pos: st.pos, acc: elapsedMs(), talkMs: st.talkMs, size, totalSec })); } catch {} }
+};
+
+let wake = null;
+async function keepAwake() { try { wake = await navigator.wakeLock?.request("screen"); } catch {} }
+document.addEventListener("visibilitychange", () => { if (st.running && document.visibilityState === "visible") keepAwake(); });
+function start() { if (st.running) return; st.running = true; st.since = Date.now(); keepAwake(); render(); }
+function pause() { if (!st.running) return; st.acc = elapsedMs(); st.running = false; render(); }
+
+function flash(msg, color) {
+  const f = $("flash"); f.textContent = msg; f.hidden = false;
+  f.classList.toggle("handoff", !!color); if (color) f.style.setProperty("--sp", color);
+  clearTimeout(flash.t); flash.t = setTimeout(() => f.hidden = true, 2600);
+}
+
+function go(pos) {
+  const prevSi = FLAT[st.pos].si;
+  st.pos = Math.max(0, Math.min(FLAT.length - 1, pos));
+  const cur = FLAT[st.pos], s = SCRIPT[cur.si];
+  if (cur.disc && st.talkMs === null) st.talkMs = elapsedMs();       // the pitch ends when Q&A begins
+  if (!cur.disc) st.talkMs = null;
+  if (editing) { render(); return; }
+  if (cur.si !== prevSi) {
+    const prev = SCRIPT[prevSi];
+    if (s.disc) flash("Q&A: " + s.title, s.who ? spColor(s.who) : null);
+    else if (s.who && prev.who && s.who !== prev.who) flash(s.who + " is up · slide " + s.n, spColor(s.who));
+    else if (projectorSlide(cur.si) !== projectorSlide(prevSi)) flash("Is the projector on slide " + projectorSlide(cur.si) + "?");
+  }
+  render(); store.set();
+}
+const next = () => { if (!st.running) start(); go(st.pos + 1); };
+const prev = () => go(st.pos - 1);
+const slideJump = si => go(FLAT.findIndex(f => f.si === si));
+
+// ---------- slide map ----------
+const map = $("map");
+function buildMap() {
+  map.innerHTML = "";
+  map.style.gridTemplateColumns = "repeat(" + Math.min(SCRIPT.length, 18) + ", 1fr)";
+  SCRIPT.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.textContent = s.disc ? "Q" + qIndex(i) : s.n;
+    b.title = (s.disc ? "Q&A: " : s.n + ". ") + s.title + (s.who ? " (" + s.who + ")" : "");
+    if (s.who) b.style.setProperty("--sp", spColor(s.who));
+    b.addEventListener("click", () => { if (!st.running && !editing) start(); slideJump(i); });
+    map.appendChild(b);
+  });
+  const ql = $("qlist"); ql.innerHTML = "";
+  SCRIPT.forEach((s, i) => {
+    if (!s.disc) return;
+    const b = document.createElement("button"); b.type = "button"; b.dataset.si = i;
+    b.style.setProperty("--sp", spColor(s.who));
+    const n = document.createElement("b"); n.textContent = "Q" + qIndex(i);
+    const t = document.createElement("span"); t.textContent = s.title;
+    const w = document.createElement("i"); w.textContent = s.who || "";
+    b.append(n, t, w);
+    b.addEventListener("click", () => { if (!st.running && !editing) start(); slideJump(i); });
+    ql.appendChild(b);
+  });
+  $("legend").innerHTML = "";
+  Object.entries(CONFIG.speakers).forEach(([name, c]) => {
+    const sp = document.createElement("span"); const dot = document.createElement("i"); dot.style.background = c;
+    sp.append(dot, name); $("legend").appendChild(sp);
+  });
+}
+buildMap();
+let renderedSlide = -1;
+
+function renderLines(si) {
+  const box = $("lines"); box.innerHTML = "";
+  const s = SCRIPT[si];
+  if (s.disc) {
+    const h = document.createElement("div"); h.className = "qhead";
+    const sm = document.createElement("small"); sm.textContent = "If they ask · Q" + qIndex(si) + (s.who ? " · " + s.who + " answers" : "");
+    h.append(sm, s.title); box.appendChild(h);
+  }
+  if (s.link && s.link.href) {
+    const a = document.createElement("a"); a.className = "linkbtn"; a.href = s.link.href; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = (s.link.label || "Open link") + " ↗"; box.appendChild(a);
+  }
+  s.lines.forEach((l, li) => {
+    const p = document.createElement("p");
+    p.className = "ln"; p.tabIndex = 0;
+    const no = document.createElement("span"); no.className = "no"; no.textContent = (li + 1) + ".";
+    p.appendChild(no);
+    const body = document.createElement("span"); body.className = "tx";
+    if (l.tag) { const q = document.createElement("span"); q.className = "q"; q.textContent = l.tag; body.appendChild(q); }
+    body.appendChild(document.createTextNode(l.t));
+    p.appendChild(body);
+    const idx = FLAT.findIndex(f => f.si === si && f.li === li);
+    p.addEventListener("click", () => { if (!st.running) start(); go(idx); });
+    box.appendChild(p);
+  });
+  const c = document.createElement("div"); c.className = "cue"; c.id = "cue";
+  const nx = SCRIPT[si + 1];
+  if (!s.disc && si + 1 < TALK) {
+    const im = document.createElement("img"); im.src = img(nx.n); im.alt = ""; c.appendChild(im);
+    if (nx.who && s.who && nx.who !== s.who) {
+      c.classList.add("handoff"); c.style.setProperty("--sp", spColor(nx.who));
+      c.appendChild(document.createTextNode("Hand off to " + nx.who + ". Click the projector to slide " + nx.n + "."));
+    } else c.appendChild(document.createTextNode("After this line, click the projector to slide " + nx.n + "."));
+  } else if (!s.disc) {
+    c.appendChild(document.createTextNode("Pitch done. Leave slide " + HOLD + " up and take questions. When the professor asks something, click the closest question in the list on the left."));
+  } else {
+    c.appendChild(document.createTextNode("Back to waiting for the next question. Pick it from the Q chips on the left."));
+  }
+  box.appendChild(c);
+  if (s.notes && s.notes.length) {
+    const d = document.createElement("details"); d.className = "orig"; d.open = true;
+    const sm = document.createElement("summary"); sm.textContent = "From your original speaker notes"; d.appendChild(sm);
+    s.notes.forEach(n => { const p = document.createElement("p"); p.textContent = n; d.appendChild(p); });
+    box.appendChild(d);
+  }
+  renderedSlide = si;
+}
+
+function render() {
+  if (editing) { renderHeaderOnly(); return; }
+  const cur = FLAT[st.pos], si = cur.si, s = SCRIPT[si];
+  $("kicker").textContent = s.disc ? "Q&A · Q" + qIndex(si) + " · projector stays on slide " + HOLD : "Slide " + s.n + " of " + TALK + "  ·  " + s.kicker;
+  $("title").textContent = s.title;
+  const W = $("who"); W.hidden = !s.who; $("whoName").textContent = s.who || ""; W.style.setProperty("--sp", spColor(s.who));
+  const ps = projectorSlide(si);
+  $("nowImg").src = img(ps); $("nowNum").textContent = ps; $("nowLabel").textContent = "Slide " + ps;
+  const nx = SCRIPT[si + 1];
+  if (!s.disc && si + 1 < TALK) {
+    $("nextImg").src = img(nx.n); $("nextNum").textContent = nx.n;
+    $("nextTitle").innerHTML = ""; const b = document.createElement("b"); b.style.color = spColor(nx.who); b.textContent = nx.who || "";
+    $("nextTitle").append(b, nx.title);
+  } else { $("nextImg").src = img(HOLD); $("nextNum").textContent = HOLD; $("nextTitle").textContent = "Stay on slide " + HOLD + " for questions."; }
+  [...map.children].forEach((c, i) => { c.className = "chip" + (i === si ? " cur" : i < si && !SCRIPT[i].disc ? " done" : "") + (SCRIPT[i].disc ? " q" : ""); });
+
+  $("qbox").hidden = !(s.disc || si === TALK - 1);
+  $("nextbox").hidden = !$("qbox").hidden;
+  [...$("qlist").children].forEach(b => b.classList.toggle("cur", +b.dataset.si === si));
+  if (renderedSlide !== si) renderLines(si);
+  const lines = [...$("lines").querySelectorAll(".ln")];
+  lines.forEach((p, li) => p.className = "ln" + (li === cur.li ? " cur" : li < cur.li ? " read" : ""));
+  const cue = $("cue"); if (cue) cue.hidden = cur.li !== s.lines.length - 1;
+  if (cur.li === 0) $("lines").scrollTop = 0;            // keep the Q&A question / prototype button in view
+  else if (lines[cur.li]) lines[cur.li].scrollIntoView({ block: "center" });
+  $("lineCount").textContent = "Line " + (cur.li + 1) + " of " + s.lines.length;
+  tick();
+}
+
+function renderHeaderOnly() {
+  const cur = FLAT[st.pos], s = SCRIPT[cur.si];
+  $("kicker").textContent = "Editing notes";
+  $("title").textContent = s.title;
+  [...map.children].forEach((c, i) => { c.className = "chip" + (i === cur.si ? " cur" : "") + (SCRIPT[i].disc ? " q" : ""); });
+  tick();
+}
+
+function tick() {
+  const el = elapsedMs();
+  const cur = FLAT[st.pos], si = cur.si;
+  const inDisc = cur.disc && st.talkMs !== null;
+  const talk = inDisc ? st.talkMs : el;
+  const left = totalSec * 1000 - talk;
+  const L = $("left");
+  const started = st.running || st.acc > 0;
+  const target = fmt(totalSec * 1000);
+  if (inDisc) {
+    L.firstChild.textContent = fmt(el - st.talkMs);
+    L.querySelector("small").textContent = "Q&A";
+    L.classList.remove("over");
+  } else {
+    L.firstChild.textContent = (left < 0 ? "+" : "") + fmt(left);
+    L.querySelector("small").textContent = left < 0 ? "over" : "left";
+    L.classList.toggle("over", left < 0);
+  }
+  $("elapsed").innerHTML = !started ? "Press Space to start<br>timer starts on your first line"
+    : inDisc ? "Pitch took " + fmt(talk) + (st.running ? "" : " · <b>paused</b>") + "<br>Q&amp;A is timed on its own"
+    : fmt(el) + " spoken" + (st.running ? "" : " · <b>paused</b>") + "<br>target " + target + " for slides 1–" + HOLD;
+  $("btnGo").textContent = st.running ? "Pause" : started ? "Resume" : "Start";
+
+  slotClock();
+  const P = $("pace");
+  if (!started) { P.textContent = "Not started"; P.className = "pace"; }
+  else if (inDisc) { P.textContent = left >= 0 ? "Pitch finished " + fmt(left) + " early" : "Pitch ran " + fmt(left) + " over"; P.className = "pace " + (left >= 0 ? "good" : "warn"); }
+  else {
+    const diff = el - secAt(cur.start) * 1000;
+    if (Math.abs(diff) < 15000) { P.textContent = "On pace"; P.className = "pace good"; }
+    else if (diff < 0) { P.textContent = fmt(diff) + " ahead"; P.className = "pace good"; }
+    else { P.textContent = fmt(diff) + " behind"; P.className = "pace " + (diff < 45000 ? "warn" : "bad"); }
+  }
+
+  const f = $("budgetFill");
+  if (editing) return;
+  if (cur.disc) {
+    $("slideBudget").textContent = "Answer briefly, then stop. Lines are prepared answers, not a script to read in full.";
+    f.style.width = "0%"; f.className = "";
+    $("mapTime").textContent = "Q&A";
+  } else {
+    const sStart = secAt(slideStartW(si)) * 1000, sBudget = secAt(slideEndW(si) - slideStartW(si)) * 1000;
+    $("slideBudget").textContent = "This slide: about " + fmt(sBudget) + " (ends at " + fmt(sStart + sBudget) + " on the clock)";
+    const ratio = started ? Math.min(1, Math.max(0, (el - sStart) / sBudget)) : 0;
+    f.style.width = (ratio * 100) + "%";
+    f.className = el > sStart + sBudget + 15000 ? "bad" : el > sStart + sBudget ? "warn" : "";
+    $("mapTime").textContent = "Slide " + SCRIPT[si].n + " should start at " + fmt(sStart);
+  }
+}
+function slotClock() {
+  const C = $("slotclock"); if (!CONFIG.slot) { C.hidden = true; return; }
+  const at = hm => { const [h, m] = hm.split(":").map(Number); const d = new Date(); d.setHours(h, m, 0, 0); return d; };
+  const now = new Date(), a = at(CONFIG.slot.start), b = at(CONFIG.slot.end);
+  if (now < a - 45 * 60000 || now > b.getTime() + 10 * 60000) { C.hidden = true; return; }
+  C.hidden = false;
+  const clock = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  const left = b - now;
+  C.textContent = now < a ? "Clock " + clock + " · slot starts " + CONFIG.slot.start
+    : left >= 0 ? "Clock " + clock + " · " + fmt(left) + " until " + CONFIG.slot.end
+    : "Clock " + clock + " · past " + CONFIG.slot.end + ", wrap up";
+  C.className = "slotclock" + (now >= a && left < 0 ? " bad" : now >= a && left < 120000 ? " warn" : "");
+}
+setInterval(() => { if (st.running) tick(); else slotClock(); }, 250);
+setInterval(() => { if (st.running) store.set(); }, 3000);
+
+// ---------- controls ----------
+function setSize(v) { size = Math.max(18, Math.min(40, v)); document.documentElement.style.setProperty("--script-size", size + "px"); store.set(); }
+const lenSel = $("len");
+for (let m = 3; m <= 20; m++) { const o = document.createElement("option"); o.value = m * 60; o.textContent = m + " min talk"; lenSel.appendChild(o); }
+function setLen(sec) { totalSec = sec; lenSel.value = sec; if (!lenSel.value) { const o = document.createElement("option"); o.value = sec; o.textContent = fmt(sec * 1000) + " talk"; lenSel.appendChild(o); lenSel.value = sec; } }
+setLen(totalSec);
+lenSel.onchange = () => { totalSec = +lenSel.value; store.set(); renderedSlide = -1; render(); };
+$("btnNext").onclick = () => { if (!editing) next(); };
+$("btnBack").onclick = () => { if (!editing) prev(); };
+$("btnSmaller").onclick = () => setSize(size - 2);
+$("btnBigger").onclick = () => setSize(size + 2);
+$("btnGo").onclick = () => st.running ? pause() : start();
+$("btnFull").onclick = async () => { try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); } catch {} };
+$("btnReset").onclick = () => { $("confirm").hidden = false; };
+$("no").onclick = () => { $("confirm").hidden = true; };
+$("yes").onclick = () => { $("confirm").hidden = true; st.running = false; st.acc = 0; st.talkMs = null; st.pos = 0; renderedSlide = -1; render(); store.set(); };
+
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || editing) return;
+  if (e.target.closest && e.target.closest("input, textarea, select")) return;
+  const k = e.key;
+  if ([" ", "ArrowRight", "ArrowDown", "PageDown", "Enter"].includes(k)) { e.preventDefault(); next(); }
+  else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); prev(); }
+  else if (k === "]") { const si = FLAT[st.pos].si; if (si + 1 < SCRIPT.length) { if (!st.running) start(); slideJump(si + 1); } }
+  else if (k === "[") { slideJump(Math.max(0, FLAT[st.pos].si - 1)); }
+  else if (k === "p" || k === "P") { st.running ? pause() : start(); }
+  else if (k === "+" || k === "=") setSize(size + 2);
+  else if (k === "-") setSize(size - 2);
+});
+
+// restore after an accidental refresh (timer stays paused)
+const saved = store.get();
+if (saved) { st.acc = saved.acc || 0; st.talkMs = saved.talkMs ?? null; if (saved.size) setSize(saved.size); if (saved.totalSec) setLen(saved.totalSec); }
+render();
+loadNotes().then(() => { if (saved) st.pos = Math.min(saved.pos || 0, FLAT.length - 1); buildMap(); renderedSlide = -1; render(); });
+
+// ================= editing =================
+const valid = d => Array.isArray(d) && d.length && d.every(s => s && Array.isArray(s.lines) && typeof s.title === "string");
+async function loadNotes() {
+  try {
+    const r = await fetch("script.json", { cache: "no-store" });
+    if (r.ok) { const d = await r.json(); if (valid(d)) SCRIPT = d; }
+  } catch {}
+  try { const loc = JSON.parse(localStorage.getItem(KEY("notes-unsaved")) || "null"); if (valid(loc)) { SCRIPT = loc; setStatus("Showing edits saved on this computer only.", "warn"); } } catch {}
+  rebuild();
+}
+Promise.resolve(window.claude?.use?.("artifact")).then(a => { artifactApi = a || null; }).catch(() => {});
+
+function setStatus(msg, kind) { const s = $("editStatus"); s.textContent = msg; s.className = "estatus " + (kind || ""); s.hidden = !msg; }
+
+function openEditor() {
+  editing = true; pause();
+  draft = JSON.parse(JSON.stringify(SCRIPT));
+  document.body.classList.add("editing");
+  $("btnEdit").textContent = "Editing";
+  renderEditor();
+}
+function closeEditor() {
+  editing = false; draft = null;
+  document.body.classList.remove("editing");
+  $("btnEdit").textContent = "Edit notes";
+  buildMap(); renderedSlide = -1; render();
+}
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function grow(ta) { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; }
+
+function renderEditor() {
+  const si = FLAT[st.pos].si, s = draft[si];
+  const box = $("lines"); box.innerHTML = "";
+  const wrap = el("div", "editor");
+  const bar = el("div", "ed-bar");
+  const save = el("button", "primary", "Save all changes"); save.type = "button"; save.onclick = saveDraft;
+  const cancel = el("button", "", "Cancel"); cancel.type = "button"; cancel.onclick = () => { setStatus(""); closeEditor(); };
+  bar.append(save, cancel, el("span", "ed-hint", "Use the slide map on the left to edit another slide. Changes on every slide are kept until you save or cancel."));
+  const head = el("div", "ed-head");
+  const tl = el("label", "ed-lab", s.disc ? "Q&A question" : "Slide " + s.n + " title (shown in the header)"); tl.htmlFor = "ed-title-" + si;
+  head.appendChild(tl);
+  const ti = el("input", "ed-title"); ti.id = "ed-title-" + si; ti.value = s.title; ti.oninput = () => { s.title = ti.value; };
+  head.appendChild(ti);
+  const wl = el("label", "ed-lab", "Who speaks"); wl.htmlFor = "ed-who-" + si; head.appendChild(wl);
+  const ws = el("select", "ed-who"); ws.id = "ed-who-" + si;
+  ["", ...Object.keys(CONFIG.speakers)].forEach(n => { const o = el("option", "", n || "Not set"); o.value = n; ws.appendChild(o); });
+  ws.value = s.who || ""; ws.onchange = () => { if (ws.value) s.who = ws.value; else delete s.who; };
+  head.appendChild(ws);
+  wrap.appendChild(bar);
+  wrap.appendChild(head);
+  s.lines.forEach((l, li) => {
+    const row = el("div", "ed-row");
+    row.appendChild(el("span", "no", (li + 1) + "."));
+    const col = el("div", "ed-col");
+    const tag = el("input", "ed-tag"); tag.id = "ed-tag-" + si + "-" + li; tag.placeholder = "Label (optional), e.g. Year 1"; tag.value = l.tag || "";
+    tag.setAttribute("aria-label", "Label for line " + (li + 1));
+    tag.oninput = () => { if (tag.value.trim()) l.tag = tag.value; else delete l.tag; };
+    const ta = el("textarea", "ed-text"); ta.id = "ed-text-" + si + "-" + li; ta.value = l.t; ta.rows = 2;
+    ta.setAttribute("aria-label", "Line " + (li + 1));
+    ta.oninput = () => { l.t = ta.value; grow(ta); };
+    col.appendChild(tag); col.appendChild(ta);
+    row.appendChild(col);
+    const btns = el("div", "ed-btns");
+    const up = el("button", "", "↑"); up.type = "button"; up.title = "Move up"; up.disabled = li === 0;
+    up.onclick = () => { [s.lines[li - 1], s.lines[li]] = [s.lines[li], s.lines[li - 1]]; renderEditor(); };
+    const dn = el("button", "", "↓"); dn.type = "button"; dn.title = "Move down"; dn.disabled = li === s.lines.length - 1;
+    dn.onclick = () => { [s.lines[li + 1], s.lines[li]] = [s.lines[li], s.lines[li + 1]]; renderEditor(); };
+    const rm = el("button", "danger", "Delete"); rm.type = "button"; rm.disabled = s.lines.length === 1;
+    rm.onclick = () => { s.lines.splice(li, 1); renderEditor(); };
+    btns.append(up, dn, rm);
+    row.appendChild(btns);
+    wrap.appendChild(row);
+    requestAnimationFrame(() => grow(ta));
+  });
+  const add = el("button", "ed-add", "+ Add a line"); add.type = "button";
+  add.onclick = () => { s.lines.push({ t: "" }); renderEditor(); const last = document.getElementById("ed-text-" + si + "-" + (s.lines.length - 1)); last && last.focus(); };
+  wrap.appendChild(add);
+  if (!s.disc) {
+    const nl = el("label", "ed-lab", "Original speaker notes (one paragraph per blank line)"); nl.htmlFor = "ed-notes-" + si;
+    const na = el("textarea", "ed-text"); na.id = "ed-notes-" + si; na.value = (s.notes || []).join("\n\n"); na.rows = 4;
+    na.oninput = () => { const v = na.value.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean); if (v.length) s.notes = v; else delete s.notes; grow(na); };
+    wrap.append(nl, na); requestAnimationFrame(() => grow(na));
+  }
+  box.appendChild(wrap);
+  $("lineCount").textContent = s.lines.length + " lines";
+  $("slideBudget").textContent = "Editing " + (s.disc ? "a Q&A answer" : "slide " + s.n) + ". Pacing recalculates from your new word counts.";
+  box.scrollTop = 0;
+}
+
+async function saveDraft() {
+  draft.forEach(s => { s.lines = s.lines.filter(l => l.t.trim()); if (!s.lines.length) s.lines = [{ t: "(no notes)" }]; });
+  const json = JSON.stringify(draft, null, 1);
+  setStatus("Saving…");
+  let ok = false;
+  if (artifactApi) {
+    try { await artifactApi.publish({ "script.json": { content: json, contentType: "application/json" } }); ok = true; }
+    catch (e) { setStatus(e && e.code === "conflict" ? "A newer version was saved elsewhere; the page is reloading to it. Re-check your edits." : "Couldn't save online (" + ((e && e.code) || "error") + "). Kept on this computer instead.", "warn"); }
+  }
+  if (ok) { try { localStorage.removeItem(KEY("notes-unsaved")); } catch {} setStatus("Saved. These notes now load on any computer you open this on.", "good"); }
+  else { try { localStorage.setItem(KEY("notes-unsaved"), json); } catch {} if (!artifactApi) setStatus("Saved on this computer only (online saving isn't available in this view).", "warn"); }
+  SCRIPT = draft; rebuild();
+  st.pos = Math.min(st.pos, FLAT.length - 1);
+  closeEditor();
+  setTimeout(() => setStatus(""), 6000);
+}
+
+$("btnEdit").onclick = () => editing ? null : openEditor();
+// while editing, the slide map switches which slide you edit
+map.addEventListener("click", () => { if (editing) setTimeout(renderEditor, 0); }, true);
+</script>
+</body>
+</html>
