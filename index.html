@@ -230,7 +230,8 @@ const CONFIG = {
   defaultMinutes: 8,                // talk length target (Q&A is timed separately)
   speakers: { "Ryleigh": "#f2a07b", "Henry": "#8fd6b3" },
   imageDir: "slides/",
-  slot: { start: "9:00", end: "9:12" },   // your presentation time slot, shown as a real clock when it's close
+  slot: { start: "9:00", end: "9:12" },
+  sharedUrl: "https://claude.ai/artifact/B7Tc9CpiGh9778Q2HViktT",   // the copy where edits save for everyone   // your presentation time slot, shown as a real clock when it's close
 };
 const DEFAULT_SCRIPT = [{"n": 1, "who": "Ryleigh", "kicker": "Title", "title": "CampusBite", "lines": [{"t": "Hi everyone. I'm Ryleigh Ward, and this is Henry Seltzer."}, {"t": "Imagine leaving a late class and finding out the campus café still has a chicken bowl you can pick up for four dollars."}, {"t": "You know exactly what dinner will cost before you even walk over."}, {"t": "That's the idea behind CampusBite: discounted meals from food campus dining has already made."}], "notes": ["Imagine leaving a late class and finding out the campus café still has a chicken bowl you can pick up for four dollars. You know exactly what dinner will cost before you walk over. That’s the idea behind CampusBite."]}, {"n": 2, "who": "Ryleigh", "kicker": "Our purpose", "title": "A lower-cost dinner from food that's already cooked", "lines": [{"t": "Our purpose is simple. We want to give students a lower-cost dinner option, using food that campus kitchens have already prepared."}, {"tag": "For students", "t": "Students can see what's available nearby and decide whether it fits tonight's budget."}, {"tag": "For campus dining", "t": "Dining locations can offer their extra portions for a short pickup window after the regular meal rush."}, {"t": "So the student saves money, and food that's already been cooked gets eaten instead of thrown out."}], "notes": []}, {"n": 3, "who": "Ryleigh", "kicker": "Why campus", "title": "Why test this on campus?", "lines": [{"t": "So why start on a college campus?"}, {"tag": "The need", "t": "First, the need. In 2025, 42 percent of U.S. college students experienced food insecurity."}, {"tag": "The supply", "t": "Second, the supply. In 2023, there were 73.9 million tons of surplus food across the U.S. food system."}, {"t": "Campus dining sits right where those two problems meet: students who need cheaper meals, and kitchens that sometimes cook more than they serve."}, {"t": "At Elon, the first question is how many extra portions a dining location could regularly offer. If that number is steady, the rest of the idea can work."}, {"t": "Henry's going to show you how a student actually gets dinner."}], "notes": ["After 73.9 million tons in 2024, about 29% of U.S. food supply went unsold or uneaten"]}, {"n": 4, "who": "Henry", "kicker": "How it works", "title": "How a student gets dinner", "link": {"label": "Open the prototype", "href": "https://think2980.github.io/campusbite/"}, "lines": [{"t": "Thanks, Ryleigh. It works in two steps."}, {"tag": "Post", "t": "First, dining staff post the item, the price, and the number of portions they have."}, {"tag": "Reserve and pick up", "t": "Then a student reserves and pays, and shows the confirmation at the counter to pick it up."}, {"t": "There's no surprise bag and no guessing. You see the exact meal before you pay."}, {"tag": "Point at the QR code", "t": "If you want to try it, scan the QR code. That's our working prototype, and it shows what CampusBite could look like across five campus locations."}], "notes": []}, {"n": 5, "who": "Henry", "kicker": "Market", "title": "The first market is Elon", "lines": [{"t": "The broad audience is big. There were 15.4 million U.S. undergraduates in fall 2022."}, {"t": "But we're starting here. Elon has 5,987 undergraduates this year."}, {"t": "Pickup times and location narrow that down, because a meal only helps if you can get to the counter during the window."}, {"t": "The student we want first is someone already walking past the pickup location who would otherwise pay out of pocket for dinner."}, {"t": "Our pilot target is 40 buyers. That's about 0.7 percent of Elon undergraduates."}, {"t": "And we'd start with one location, not five. If students miss pickups, we can tell whether the problem is the timing, the location, or the offer itself."}, {"t": "Ryleigh will walk you through how we'd find those first 40."}], "notes": ["“The student I’d want to reach first is someone who’s already walking past the pickup location and would otherwise pay out of pocket for dinner. The prototype shows what CampusBite could look like across five locations, but I’d start with one counter. That way, if students miss pickups, we can figure out whether the issue is the timing, the location, or the offer itself.”"]}, {"n": 6, "who": "Ryleigh", "kicker": "Go to market", "title": "Reaching the first 40 buyers", "lines": [{"tag": "Start where dinner decisions happen", "t": "We'd put a QR code near the participating café and share the first pickup window in student group chats. A sign at the counter reaches students right when they're thinking about food."}, {"tag": "Give students a reason to return", "t": "Students can opt in to alerts from the location they like, and we'd only send an alert when staff actually post a meal. No spam."}, {"tag": "Measure which channel works", "t": "Every QR code and group-chat link would be different, so we can see which one leads to real pickups."}, {"t": "The number I care about most is repeat buyers. How many students come back for a second order tells us more than how many people scanned a sign."}, {"t": "So we'd judge the campaign by completed pickups and repeat orders."}], "notes": ["“I’d start by putting a QR code at the participating counter and sharing the first pickup window in student group chats. I’d use a different link for each so I could see which one leads to actual pickups. The most interesting number to me would be how many students come back for a second order. That tells me more than how many people scanned a sign.”", "I’d start with students who already pass the café, especially anyone buying meals outside a meal plan. A sign at the counter reaches them right when they’re thinking about food. I’d judge the campaign by completed pickups and repeat orders."]}, {"n": 7, "who": "Ryleigh", "kicker": "Competition", "title": "What makes CampusBite different?", "lines": [{"t": "So what makes CampusBite different?"}, {"tag": "Too Good To Go", "t": "Too Good To Go is the easiest comparison, and it proves surplus pickup already works. You get discounted food with a pickup window. The trade-off is that the bag's exact contents can vary."}, {"tag": "CampusBite", "t": "With CampusBite, you see the exact meal and the discounted price before you pay. A chicken bowl, a side of vegetables, or a frozen pack you'd need to cook."}, {"t": "That detail matters. If you live in a dorm with only a microwave, it changes what you'd buy."}, {"t": "Our trade-off is real too: what's available depends on that evening's surplus."}, {"tag": "Regular campus dining", "t": "And if you already have a meal swipe, regular dining may still be the better choice. We're aiming at the student paying out of pocket."}, {"t": "Henry will cover what we've done so far and how we'd test it."}], "notes": ["Too Good To Go already shows how surplus pickup can work. CampusBite focuses on one decision a student makes after class. Is there something I actually want to eat, at a campus counter I can reach tonight? A meal swipe can still be the better choice for someone who already has one.", "“Too Good To Go is probably the easiest comparison because students may already understand the idea of buying surplus food at a discount. With CampusBite, I could open a listing and see that it’s specifically a chicken bowl, a side of vegetables, or a frozen pack I’d need to cook. That detail matters. If I live in a dorm with only a microwave, it changes what I’d buy.”", "Source: Too Good To Go, https://www.toogoodtogo.com/en-us/how-does-the-app-work"]}, {"n": 8, "who": "Henry", "kicker": "Traction and test", "title": "From student outreach to paid pickups", "lines": [{"tag": "Work so far", "t": "So far, we've developed the pickup concept, circulated a student survey through campus networks, and built the prototype you just saw."}, {"t": "The question now is whether students will actually pay and pick up a meal on time, during a real closing shift."}, {"tag": "Four-week test", "t": "So we'd invite one dining location to offer up to 10 portions per service day, five days a week, for four weeks. That's 200 portions."}, {"t": "We'd track what gets posted, what actually gets picked up, and how many buyers come back."}, {"tag": "Decision to expand", "t": "Our bar for expanding is 160 of those 200 portions collected, so 80 percent, and at least 10 of our 40 buyers coming back for a second order."}, {"t": "If supply is irregular, or staff find posting too time-consuming, we'd fix the process before adding a second location."}], "notes": ["“So far, I’ve circulated a student survey and built the prototype you just saw. The next thing I need to learn is whether this works during an actual closing shift. I’d ask one dining manager to track how many portions are available and when staff could post them. During the four-week test, I’d track what gets posted, what actually gets picked up, and how many buyers return.”", "I’ve shared the idea through student groups. The question now is whether students will actually pay and pick up a meal on time. I’d track portions posted, completed pickups and repeat buyers. If the supply is irregular or staff find posting too time-consuming, I’d change the process before adding a second location."]}, {"n": 9, "who": "Henry", "kicker": "Business model", "title": "How CampusBite would earn money", "lines": [{"t": "The easiest way to explain the money is to go back to that four-dollar bowl."}, {"t": "With a 15 percent fee, the dining partner keeps $3.40 and CampusBite earns 60 cents."}, {"t": "If each order costs us about 20 cents to process and support, that leaves 40 cents toward fixed costs."}, {"tag": "Year 1", "t": "Year one is just the pilot: 160 orders, $640 in meal sales, $96 to us, and an operating loss of $436."}, {"tag": "Years 2 and 3", "t": "Years two and three assume more orders, 1,600 and then 4,800. By year three, the model reaches a small positive result of $320."}, {"t": "To be clear, these are illustrative numbers, not sales we've made, and they leave out founder pay and taxes."}, {"t": "That's exactly why the pilot matters. It tells us whether students come back often enough for a bigger rollout to make sense. Before expanding, we'd replace these with real payment and support costs."}, {"t": "Ryleigh's going to tell you who would run it."}], "notes": ["“The easiest way to explain the numbers is to go back to the four-dollar bowl. With the proposed 15% fee, the dining partner would receive $3.40 and CampusBite would receive 60 cents. If each order costs us 20 cents to process and support, that leaves 40 cents toward fixed costs. At 160 pickups, that’s only $64 toward a $500 pilot. The reason to fund those four weeks is to learn whether students come back often enough for a larger rollout to make sense.”", "On a four-dollar bowl, the dining partner would keep three dollars and forty cents and CampusBite would earn sixty cents. After twenty cents in assumed costs, forty cents would help cover overhead. Year one is just the pilot. Later years assume higher order volumes, so these figures are examples, not sales we’ve made. Before expanding, I’d get actual payment-processing and support costs."]}, {"n": 10, "who": "Ryleigh", "kicker": "Team", "title": "Who would run the pilot?", "lines": [{"t": "So who would actually run the pilot?"}, {"tag": "Ryleigh", "t": "I'd lead the student side. I'm an Elon Innovation Scholar studying marketing and finance, and I've already used campus networks for outreach."}, {"t": "I'd recruit the first buyers, watch students try the site to see where they get confused, track purchases, and review costs."}, {"tag": "Henry", "t": "Henry brings years of experience in dining hospitality."}, {"t": "He'd work with dining partners to agree on pricing, pickup windows, and the handoff with staff, because he knows what's realistic in a kitchen at closing."}, {"t": "Between the two of us, we cover both sides of the counter."}], "notes": ["I can lead the student side because I’m at Elon and have already used campus networks for outreach. My marketing and finance coursework helps me think about both getting people to try it and whether the numbers work. The partner I need is someone who knows what happens in the kitchen at closing.", "“As an Elon student, I can lead the student side of the test. I can recruit the first buyers, watch someone try the website, and find out where they get confused. My marketing and finance background also helps me track how students hear about it and what each order earns. The person I’d need alongside me is a dining manager who knows what’s realistic for the staff at closing.”"]}, {"n": 11, "who": "Ryleigh", "kicker": "The ask", "title": "Help launch a four-week Elon pilot", "lines": [{"t": "Here's what we're asking for."}, {"tag": "1 dining location", "t": "First, one dining location: a dining hall or meal-exchange spot willing to test one pickup window per service day."}, {"tag": "$500 in pilot support", "t": "Second, $500 in pilot support: $250 for setup and tracking, $150 for pickup materials, and $100 for student outreach."}, {"t": "The first step is an introduction to one Elon dining manager who can review the pickup plan with us. We'd walk through a closing shift together and choose one pickup window worth testing."}, {"t": "Four weeks later, we'd come back with three things: how many meals students picked up, how many came back, and whether the staff want to keep doing it."}, {"t": "That tells us whether a second location makes sense. Thank you, and we're happy to take your questions."}], "notes": ["“I’m asking for $500 in pilot support and an introduction to one Elon dining manager. The first thing I’d do is walk through a closing shift with them and choose one pickup window worth testing. Four weeks later, I’d want to show you how many portions students picked up, how many people came back, and whether the staff would choose to do it again.”", "I’m asking for an introduction to one Elon dining manager and five hundred dollars in pilot support. After four weeks, I’d bring back three things: how many meals students picked up, how many people came back and whether dining staff want to keep doing it. That would tell us whether a second location makes sense."]}, {"disc": true, "who": "Henry", "kicker": "Q&A", "title": "What did your student survey show?", "lines": [{"tag": "Fill in before 9:00", "t": "Our survey got ___ responses, and ___ percent said they would buy a discounted dinner from a campus location."}, {"t": "That told us there's interest, but saying yes on a survey isn't the same as paying and showing up on time."}, {"t": "That's why the pilot measures real behavior: paid pickups and repeat buyers, not sign-ups."}]}, {"disc": true, "who": "Ryleigh", "kicker": "Q&A", "title": "Won't students just wait for the discount instead of paying full price?", "lines": [{"t": "We thought about that. CampusBite only lists surplus, after the regular meal rush, so you can't count on it."}, {"t": "Some nights there may be nothing, there are only a few portions, and you don't know what the meal will be until staff post it."}, {"t": "If you want a specific dinner at dinnertime, you still buy it at the normal price."}, {"t": "And during the pilot, we'd ask the dining manager whether regular sales at that location changed, so we'd know rather than guess."}]}, {"disc": true, "who": "Henry", "kicker": "Q&A", "title": "Why does dining need you? Couldn't they post leftovers on Instagram?", "lines": [{"t": "They could post that food is available, but that doesn't handle the hard part."}, {"t": "CampusBite lets a student reserve and pay before walking over, and staff just check a confirmation at the counter. Nobody has to hold food for people who never show up."}, {"t": "It also tracks what was posted, what was picked up, and who came back, which is how dining would know if it's worth continuing."}, {"t": "And we do the student side: the signs, the group chats, and the alerts."}]}, {"disc": true, "who": "Henry", "kicker": "Q&A", "title": "Sixty cents an order is tiny. Is this a real business?", "lines": [{"t": "At one location, no, and we say that on the slide: year three is only about $320 in our model."}, {"t": "The business case depends on more locations and more campuses. There were 15.4 million U.S. undergraduates in 2022, and the same surplus problem exists at most of their schools."}, {"t": "Before we scale, the pilot has to prove the per-order costs stay low and students come back."}, {"t": "If the 15 percent fee doesn't hold up, another option we'd test is a flat monthly fee for the dining location."}]}, {"disc": true, "who": "Ryleigh", "kicker": "Q&A", "title": "What's your biggest risk?", "lines": [{"t": "Supply. If a location doesn't have steady extra portions, or staff don't have time to post them at closing, nothing else matters."}, {"t": "That's why the pilot starts with one location and why the first thing we do is walk through a closing shift with the dining manager."}, {"t": "The second risk is students missing pickups, and one location lets us tell whether it's the timing, the place, or the offer."}]}, {"disc": true, "who": "Ryleigh", "kicker": "Q&A", "title": "What stops Too Good To Go from doing this at Elon?", "lines": [{"t": "Honestly, nothing technical. Their model proves surplus pickup works."}, {"t": "Our advantage is focus. We show the exact meal instead of a surprise bag, we work directly with campus dining, and we reach students where they already are: at the counter and in their group chats."}, {"t": "A big app isn't going to walk a closing shift with one Elon dining manager. We are."}]}, {"disc": true, "who": "Henry", "kicker": "Q&A", "title": "How did you pick $4 and a 15 percent fee?", "lines": [{"t": "Four dollars is an example to show the math, not a fixed price. The dining partner sets the actual price."}, {"t": "Fifteen percent is our proposed fee. On a four-dollar meal, dining keeps $3.40 and we get 60 cents."}, {"t": "Agreeing on pricing is part of my role with the dining partner, and the pilot will show whether students buy at that price."}]}, {"disc": true, "who": "Ryleigh", "kicker": "Q&A", "title": "Why those targets: 160 of 200 portions and 10 of 40 buyers returning?", "lines": [{"t": "They're decision points, not forecasts."}, {"t": "If 80 percent of posted portions get picked up, the supply and the timing work."}, {"t": "If at least a quarter of buyers come back for a second order, it's a habit, not just curiosity."}, {"t": "If we hit both, adding a second location makes sense. If not, we fix the process first."}]}, {"disc": true, "who": "Henry", "kicker": "Q&A", "title": "How will you spend the $500?", "lines": [{"t": "$250 for setup and tracking, $150 for pickup materials like signs and QR codes, and $100 for student outreach."}, {"t": "Our costs are low on purpose. The goal of the money is to learn whether this works, not to build out a big app first."}]}, {"disc": true, "who": "Henry", "kicker": "Q&A", "title": "What about food safety and liability?", "lines": [{"tag": "Honest answer", "t": "The food stays with the dining location until pickup, so it follows their existing food-handling rules."}, {"t": "That's one of the first things we'd confirm with the dining manager before the pilot starts."}]}, {"disc": true, "who": "Ryleigh", "kicker": "Q&A", "title": "What happens if the pilot misses its targets?", "lines": [{"t": "Then we learn why before we spend more. Because it's one location, we can tell whether the problem was the timing, the location, or the offer."}, {"t": "We'd adjust and test again rather than expand."}]}];
 // ===========================================================================
@@ -241,7 +242,7 @@ const words = s => s.trim() ? s.trim().split(/\s+/).length : 0;
 const pad = n => String(n).padStart(2, "0");
 let TALK, FLAT, TOTAL_WORDS, HOLD;
 let totalSec = CONFIG.defaultMinutes * 60;
-let editing = false, draft = null, artifactApi = null;
+let editing = false, draft = null, draftOrig = null;
 const spColor = who => CONFIG.speakers[who] || "var(--accent)";
 const img = n => CONFIG.imageDir + pad(Math.max(1, Math.min(n, HOLD))) + ".jpg";
 const qIndex = si => SCRIPT.slice(0, si + 1).filter(s => s.disc).length;   // 1-based number among Q&A items
@@ -517,31 +518,73 @@ document.addEventListener("keydown", e => {
 const saved = store.get();
 if (saved) { st.acc = saved.acc || 0; st.talkMs = saved.talkMs ?? null; if (saved.size) setSize(saved.size); if (saved.totalSec) setLen(saved.totalSec); }
 render();
-loadNotes().then(() => { if (saved) st.pos = Math.min(saved.pos || 0, FLAT.length - 1); buildMap(); renderedSlide = -1; render(); });
+loadNotes().then(() => { if (saved) st.pos = Math.min(saved.pos || 0, FLAT.length - 1); buildMap(); renderedSlide = -1; render(); connectDb(); });
 
-// ================= editing =================
-const valid = d => Array.isArray(d) && d.length && d.every(s => s && Array.isArray(s.lines) && typeof s.title === "string");
+// ================= shared notes =================
+// The published script is the base. Each slide someone edits is saved online as its own record
+// (collection "script", ids s00, s01…), so two people editing different slides never overwrite each other.
+const valid = d => Array.isArray(d) && d.length && d.every(slideOk);
+function slideOk(s) { return !!s && typeof s.title === "string" && Array.isArray(s.lines) && s.lines.every(l => l && typeof l.t === "string"); }
+const clone = x => JSON.parse(JSON.stringify(x));
+const docId = i => "s" + pad(i);
+let BASE = SCRIPT, remote = {}, db = null;
+const compose = () => BASE.map((s, i) => remote[i] || s);
 async function loadNotes() {
   try {
     const r = await fetch("script.json", { cache: "no-store" });
-    if (r.ok) { const d = await r.json(); if (valid(d)) SCRIPT = d; }
+    if (r.ok) { const d = await r.json(); if (valid(d)) BASE = d; }
   } catch {}
-  try { const loc = JSON.parse(localStorage.getItem(KEY("notes-unsaved")) || "null"); if (valid(loc)) { SCRIPT = loc; setStatus("Showing edits saved on this computer only.", "warn"); } } catch {}
-  rebuild();
+  SCRIPT = BASE; rebuild();
 }
-Promise.resolve(window.claude?.use?.("artifact")).then(a => { artifactApi = a || null; }).catch(() => {});
+function applyScript(next, note) {
+  const was = JSON.stringify(SCRIPT);
+  SCRIPT = next; rebuild(); st.pos = Math.min(st.pos, FLAT.length - 1);
+  if (editing) return;                       // the editor keeps its draft; this shows once it closes
+  buildMap(); renderedSlide = -1; render();
+  if (note && was !== JSON.stringify(SCRIPT)) flash(note);
+}
+function useLocal() {
+  try {
+    const loc = JSON.parse(localStorage.getItem(KEY("notes-unsaved")) || "null");
+    if (valid(loc) && loc.length === BASE.length) { applyScript(loc); setStatus("Showing edits saved on this computer only.", "warn"); }
+  } catch {}
+}
+async function connectDb() {
+  if (!(window.claude && window.claude.use)) { useLocal(); return; }   // e.g. the GitHub Pages copy
+  let d = null;
+  try { d = await window.claude.use("db"); } catch {}
+  if (!d) { useLocal(); return; }
+  db = d;
+  const timer = setTimeout(() => setStatus("Can't reach the shared notes yet. Showing the original script for now.", "warn"), 10000);
+  let first = true;
+  db.collection("script").onSnapshot(snap => {
+    const next = {};
+    snap.docs.forEach(doc => {
+      const m = /^s(\d+)$/.exec(doc.id), b = doc.data();
+      if (m && b && slideOk(b.slide) && +m[1] < BASE.length) next[+m[1]] = clone(b.slide);
+    });
+    remote = next;
+    if (!snap.metadata.fromCache) { clearTimeout(timer); if ($("editStatus").textContent.startsWith("Can't reach")) setStatus(""); }
+    applyScript(compose(), first ? null : "Notes updated by your teammate");
+    first = false;
+  }, e => {
+    clearTimeout(timer);
+    setStatus("Shared notes stopped updating (" + ((e && e.code) || "error") + "). Reload the page to reconnect.", "warn");
+  });
+}
 
 function setStatus(msg, kind) { const s = $("editStatus"); s.textContent = msg; s.className = "estatus " + (kind || ""); s.hidden = !msg; }
 
 function openEditor() {
   editing = true; pause();
-  draft = JSON.parse(JSON.stringify(SCRIPT));
+  draft = clone(SCRIPT); draftOrig = clone(SCRIPT);
+  if (!db) setStatus("On this link, edits save to this computer only. To save for both of you, edit on the Claude link: " + CONFIG.sharedUrl, "warn");
   document.body.classList.add("editing");
   $("btnEdit").textContent = "Editing";
   renderEditor();
 }
 function closeEditor() {
-  editing = false; draft = null;
+  editing = false; draft = null; draftOrig = null;
   document.body.classList.remove("editing");
   $("btnEdit").textContent = "Edit notes";
   buildMap(); renderedSlide = -1; render();
@@ -610,19 +653,30 @@ function renderEditor() {
 
 async function saveDraft() {
   draft.forEach(s => { s.lines = s.lines.filter(l => l.t.trim()); if (!s.lines.length) s.lines = [{ t: "(no notes)" }]; });
-  const json = JSON.stringify(draft, null, 1);
-  setStatus("Saving…");
-  let ok = false;
-  if (artifactApi) {
-    try { await artifactApi.publish({ "script.json": { content: json, contentType: "application/json" } }); ok = true; }
-    catch (e) { setStatus(e && e.code === "conflict" ? "A newer version was saved elsewhere; the page is reloading to it. Re-check your edits." : "Couldn't save online (" + ((e && e.code) || "error") + "). Kept on this computer instead.", "warn"); }
+  const changed = draft.map((s, i) => JSON.stringify(s) !== JSON.stringify(draftOrig[i]) ? i : -1).filter(i => i >= 0);
+  if (!changed.length) { setStatus(""); closeEditor(); return; }
+  if (db) {
+    setStatus("Saving…");
+    try {
+      for (const i of changed) {      // one slide at a time; only the slides you changed
+        await db.collection("script").doc(docId(i)).set({ slide: clone(draft[i]), savedAt: new Date().toISOString() });
+        remote[i] = clone(draft[i]);
+      }
+    } catch (e) {
+      setStatus(e && e.code === "invalid_argument"
+        ? "You can read these notes but not change them. Ask the page's owner to give you Contributor or Editor access in the Share menu."
+        : "Couldn't save (" + ((e && e.code) || "error") + "). Your edits are still here; press Save again.", "warn");
+      return;                         // keep the editor open so nothing is lost
+    }
+    applyScript(compose()); closeEditor();
+    setStatus("Saved for everyone. Anyone with this page open sees the change.", "good");
+  } else {
+    const merged = SCRIPT.map((s, i) => changed.includes(i) ? clone(draft[i]) : s);
+    try { localStorage.setItem(KEY("notes-unsaved"), JSON.stringify(merged)); } catch {}
+    applyScript(merged); closeEditor();
+    setStatus("Saved on this computer only. To save for both of you, edit on the Claude link: " + CONFIG.sharedUrl, "warn");
   }
-  if (ok) { try { localStorage.removeItem(KEY("notes-unsaved")); } catch {} setStatus("Saved. These notes now load on any computer you open this on.", "good"); }
-  else { try { localStorage.setItem(KEY("notes-unsaved"), json); } catch {} if (!artifactApi) setStatus("Saved on this computer only (online saving isn't available in this view).", "warn"); }
-  SCRIPT = draft; rebuild();
-  st.pos = Math.min(st.pos, FLAT.length - 1);
-  closeEditor();
-  setTimeout(() => setStatus(""), 6000);
+  setTimeout(() => { if (!$("editStatus").classList.contains("warn")) setStatus(""); }, 8000);
 }
 
 $("btnEdit").onclick = () => editing ? null : openEditor();
