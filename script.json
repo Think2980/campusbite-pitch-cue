@@ -15,7 +15,7 @@
     "t": "You know exactly what dinner will cost before you even walk over."
    },
    {
-    "t": "That's the idea behind CampusBite: discounted meals from food campus dining has already made."
+    "t": "That's the idea behind CampusBite: discounted food from Elon dining, ready for pickup."
    }
   ],
   "notes": [
@@ -42,8 +42,7 @@
    {
     "t": "So the student saves money, and food that's already been cooked gets eaten instead of thrown out."
    }
-  ],
-  "notes": []
+  ]
  },
  {
   "n": 3,
@@ -56,11 +55,11 @@
    },
    {
     "tag": "The need",
-    "t": "First, the need. In 2025, 42 percent of U.S. college students experienced food insecurity."
+    "t": "First, the need. In fall 2025, 42 percent of U.S. college students surveyed had experienced food insecurity in the previous 30 days."
    },
    {
     "tag": "The supply",
-    "t": "Second, the supply. In 2023, there were 73.9 million tons of surplus food across the U.S. food system."
+    "t": "Second, the supply. In 2024, there were about 70 million tons of surplus food across the U.S. food system."
    },
    {
     "t": "Campus dining sits right where those two problems meet: students who need cheaper meals, and kitchens that sometimes cook more than they serve."
@@ -73,7 +72,7 @@
    }
   ],
   "notes": [
-   "After 73.9 million tons in 2024, about 29% of U.S. food supply went unsold or uneaten"
+   "After 73.9 million tons → in 2024, about 29% of U.S. food supply went unsold or uneaten"
   ]
  },
  {
@@ -87,25 +86,28 @@
   },
   "lines": [
    {
-    "t": "Thanks, Ryleigh. It works in two steps."
+    "t": "Thanks, Ryleigh. Here's what a listing looks like."
+   },
+   {
+    "tag": "Sample listing",
+    "t": "This one is a chicken and rice bowl at Clohan Dining Hall. It's four dollars, there are four available, and pickup is today from 7:15 to 7:45."
    },
    {
     "tag": "Post",
-    "t": "First, dining staff post the item, the price, and the number of portions they have."
+    "t": "Dining staff post the item, the price, and the number of portions they have."
    },
    {
     "tag": "Reserve and pick up",
-    "t": "Then a student reserves and pays, and shows the confirmation at the counter to pick it up."
+    "t": "A student taps Reserve, pays, and shows the confirmation at the counter to pick it up."
    },
    {
     "t": "There's no surprise bag and no guessing. You see the exact meal before you pay."
    },
    {
     "tag": "Point at the QR code",
-    "t": "If you want to try it, scan the QR code. That's our working prototype, and it shows what CampusBite could look like across five campus locations."
+    "t": "If you want to try it, scan the QR code in the corner. That's our working prototype."
    }
-  ],
-  "notes": []
+  ]
  },
  {
   "n": 5,
@@ -136,7 +138,7 @@
    }
   ],
   "notes": [
-   "“The student I’d want to reach first is someone who’s already walking past the pickup location and would otherwise pay out of pocket for dinner. The prototype shows what CampusBite could look like across five locations, but I’d start with one counter. That way, if students miss pickups, we can figure out whether the issue is the timing, the location, or the offer itself.”"
+   "The student I’d want to reach first is someone who’s already walking past the pickup location and would otherwise pay out of pocket for dinner. The prototype shows what CampusBite could look like across five locations, but I’d start with one counter. That way, if students miss pickups, we can figure out whether the issue is the timing, the location, or the offer itself."
   ]
  },
  {
@@ -165,7 +167,7 @@
    }
   ],
   "notes": [
-   "“I’d start by putting a QR code at the participating counter and sharing the first pickup window in student group chats. I’d use a different link for each so I could see which one leads to actual pickups. The most interesting number to me would be how many students come back for a second order. That tells me more than how many people scanned a sign.”",
+   "I’d start by putting a QR code at the participating counter and sharing the first pickup window in student group chats. I’d use a different link for each so I could see which one leads to actual pickups. The most interesting number to me would be how many students come back for a second order. That tells me more than how many people scanned a sign.",
    "I’d start with students who already pass the café, especially anyone buying meals outside a meal plan. A sign at the counter reaches them right when they’re thinking about food. I’d judge the campaign by completed pickups and repeat orders."
   ]
  },
@@ -184,10 +186,7 @@
    },
    {
     "tag": "CampusBite",
-    "t": "With CampusBite, you see the exact meal and the discounted price before you pay. A chicken bowl, a side of vegetables, or a frozen pack you'd need to cook."
-   },
-   {
-    "t": "That detail matters. If you live in a dorm with only a microwave, it changes what you'd buy."
+    "t": "With CampusBite, you see the exact meal and the discounted price before you pay. It's built around one decision a student makes after class: is there something I actually want to eat, at a campus counter I can reach tonight?"
    },
    {
     "t": "Our trade-off is real too: what's available depends on that evening's surplus."
@@ -197,84 +196,87 @@
     "t": "And if you already have a meal swipe, regular dining may still be the better choice. We're aiming at the student paying out of pocket."
    },
    {
-    "t": "Henry will cover what we've done so far and how we'd test it."
+    "t": "Henry will cover what students told us and how we'd test it."
    }
   ],
   "notes": [
-   "Too Good To Go already shows how surplus pickup can work. CampusBite focuses on one decision a student makes after class. Is there something I actually want to eat, at a campus counter I can reach tonight? A meal swipe can still be the better choice for someone who already has one.",
-   "“Too Good To Go is probably the easiest comparison because students may already understand the idea of buying surplus food at a discount. With CampusBite, I could open a listing and see that it’s specifically a chicken bowl, a side of vegetables, or a frozen pack I’d need to cook. That detail matters. If I live in a dorm with only a microwave, it changes what I’d buy.”",
-   "Source: Too Good To Go, https://www.toogoodtogo.com/en-us/how-does-the-app-work"
+   "Too Good To Go already shows how surplus pickup can work. CampusBite focuses on one decision a student makes after class. Is there something I actually want to eat, at a campus counter I can reach tonight? A meal swipe can still be the better choice for someone who already has one."
   ]
  },
  {
   "n": 8,
   "who": "Henry",
-  "kicker": "Traction and test",
-  "title": "From student outreach to paid pickups",
+  "kicker": "Survey and pilot test",
+  "title": "What students told us and what we'll test",
   "lines": [
    {
-    "tag": "Work so far",
-    "t": "So far, we've developed the pickup concept, circulated a student survey through campus networks, and built the prototype you just saw."
+    "tag": "Student survey",
+    "t": "We surveyed 162 people. 101 of them, 62 percent, said they were likely or very likely to use CampusBite: 81 likely and 20 very likely."
    },
    {
-    "t": "The question now is whether students will actually pay and pick up a meal on time, during a real closing shift."
+    "t": "Saving money was the biggest draw. 98 people picked it as their top reason, and 83 said a 20 to 29 percent discount would interest them."
    },
    {
-    "tag": "Four-week test",
-    "t": "So we'd invite one dining location to offer up to 10 portions per service day, five days a week, for four weeks. That's 200 portions."
+    "t": "The biggest concern was food freshness or safety, which 66 people selected. Before launching, we'd ask the dining manager which foods they're comfortable offering and what students should know before reserving."
    },
    {
-    "t": "We'd track what gets posted, what actually gets picked up, and how many buyers come back."
+    "t": "So people are interested. The next question is whether they'll actually show up for a meal and come back for another one."
    },
    {
-    "tag": "Decision to expand",
-    "t": "Our bar for expanding is 160 of those 200 portions collected, so 80 percent, and at least 10 of our 40 buyers coming back for a second order."
+    "tag": "Will students pick up what's posted?",
+    "t": "We'd start at one Elon dining counter. Each weekday, staff could post up to 10 extra portions, and we'd compare what's posted with the pickup codes confirmed at the counter."
    },
    {
-    "t": "If supply is irregular, or staff find posting too time-consuming, we'd fix the process before adding a second location."
+    "t": "Our target is 80 percent collected. If dining offers all 200 portions over four weeks, that's 160 pickups."
+   },
+   {
+    "tag": "Will buyers come back?",
+    "t": "We'd also track first and repeat pickups. The goal is 40 different buyers, with at least 10 coming back for a second order."
+   },
+   {
+    "t": "At the end, we'd review the results with dining staff. If students reserve but miss pickup, we test a different time. If they keep coming back and staff can manage it, we'd consider a second location."
    }
   ],
   "notes": [
-   "“So far, I’ve circulated a student survey and built the prototype you just saw. The next thing I need to learn is whether this works during an actual closing shift. I’d ask one dining manager to track how many portions are available and when staff could post them. During the four-week test, I’d track what gets posted, what actually gets picked up, and how many buyers return.”",
-   "I’ve shared the idea through student groups. The question now is whether students will actually pay and pick up a meal on time. I’d track portions posted, completed pickups and repeat buyers. If the supply is irregular or staff find posting too time-consuming, I’d change the process before adding a second location."
+   "Survey findings",
+   "We surveyed 162 people. Of those, 81 said they were likely to use CampusBite and 20 said very likely. That’s where the 62% on the slide comes from.",
+   "Saving money was the biggest draw. 98 respondents chose it as their top reason for using CampusBite, and 83 said a 20–29% discount would interest them.",
+   "The biggest concern was food freshness or safety, which 66 people selected. Before launching, we’d ask the dining manager which foods they’d be comfortable offering and what students should know before reserving them.",
+   "Transition: The survey tells us people are interested. The next question is whether they’ll actually show up for a meal and come back for another one.",
+   "Four-week pilot",
+   "We’d start with one Elon dining counter. Each weekday, staff could post up to 10 extra portions, depending on what’s available after the meal rush.",
+   "We’d compare how many portions staff post with how many students actually collect. If staff post 10 bowls, students reserve 9, and 8 get picked up, that’s an 80% pickup rate. If dining offers all 200 portions over four weeks, our goal would be 160 pickups.",
+   "We’d also track repeat purchases. Our goal is 40 different buyers, with at least 10 coming back and picking up a second order. That tells us whether students use CampusBite more than once.",
+   "At the end, we’d review the results with dining staff. If students reserve meals but miss pickup, we’d test a different time. If students keep coming back and staff can manage the handoffs during closing, we’d consider a second location."
   ]
  },
  {
   "n": 9,
   "who": "Henry",
   "kicker": "Business model",
-  "title": "How CampusBite would earn money",
+  "title": "What CampusBite earns on a $4 bowl",
   "lines": [
    {
-    "t": "The easiest way to explain the money is to go back to that four-dollar bowl."
+    "t": "So what does CampusBite actually earn? Let's go back to that four-dollar bowl."
    },
    {
-    "t": "With a 15 percent fee, the dining partner keeps $3.40 and CampusBite earns 60 cents."
+    "tag": "The split",
+    "t": "With a 15 percent fee, campus dining keeps $3.40 and CampusBite gets 60 cents."
    },
    {
-    "t": "If each order costs us about 20 cents to process and support, that leaves 40 cents toward fixed costs."
+    "tag": "The math",
+    "t": "Take out about 20 cents for the cost of processing and supporting each order, and 40 cents is left for fixed costs."
    },
    {
-    "tag": "Year 1",
-    "t": "Year one is just the pilot: 160 orders, $640 in meal sales, $96 to us, and an operating loss of $436."
+    "tag": "The pilot",
+    "t": "At 160 pickups, that's $64 toward the pilot's $500 in fixed costs."
    },
    {
-    "tag": "Years 2 and 3",
-    "t": "Years two and three assume more orders, 1,600 and then 4,800. By year three, the model reaches a small positive result of $320."
-   },
-   {
-    "t": "To be clear, these are illustrative numbers, not sales we've made, and they leave out founder pay and taxes."
-   },
-   {
-    "t": "That's exactly why the pilot matters. It tells us whether students come back often enough for a bigger rollout to make sense. Before expanding, we'd replace these with real payment and support costs."
+    "t": "So the pilot won't pay for itself, and it isn't meant to. Its job is to show whether students come back often enough for more locations to make sense."
    },
    {
     "t": "Ryleigh's going to tell you who would run it."
    }
-  ],
-  "notes": [
-   "“The easiest way to explain the numbers is to go back to the four-dollar bowl. With the proposed 15% fee, the dining partner would receive $3.40 and CampusBite would receive 60 cents. If each order costs us 20 cents to process and support, that leaves 40 cents toward fixed costs. At 160 pickups, that’s only $64 toward a $500 pilot. The reason to fund those four weeks is to learn whether students come back often enough for a larger rollout to make sense.”",
-   "On a four-dollar bowl, the dining partner would keep three dollars and forty cents and CampusBite would earn sixty cents. After twenty cents in assumed costs, forty cents would help cover overhead. Year one is just the pilot. Later years assume higher order volumes, so these figures are examples, not sales we’ve made. Before expanding, I’d get actual payment-processing and support costs."
   ]
  },
  {
@@ -288,14 +290,14 @@
    },
    {
     "tag": "Ryleigh",
-    "t": "I'd lead the student side. I'm an Elon Innovation Scholar studying marketing and finance, and I've already used campus networks for outreach."
+    "t": "I'd lead student outreach and track what happens after someone sees an offer. Which link brought them in? Did they pick up the meal? Did they come back?"
    },
    {
-    "t": "I'd recruit the first buyers, watch students try the site to see where they get confused, track purchases, and review costs."
+    "t": "I'm an Elon Innovation Scholar studying marketing and finance, and I've already used campus networks for outreach. That helps me think about both getting people to try it and whether the numbers work."
    },
    {
     "tag": "Henry",
-    "t": "Henry brings years of experience in dining hospitality."
+    "t": "Henry is our co-founder on dining operations. He brings years of experience in dining hospitality."
    },
    {
     "t": "He'd work with dining partners to agree on pricing, pickup windows, and the handoff with staff, because he knows what's realistic in a kitchen at closing."
@@ -305,8 +307,7 @@
    }
   ],
   "notes": [
-   "I can lead the student side because I’m at Elon and have already used campus networks for outreach. My marketing and finance coursework helps me think about both getting people to try it and whether the numbers work. The partner I need is someone who knows what happens in the kitchen at closing.",
-   "“As an Elon student, I can lead the student side of the test. I can recruit the first buyers, watch someone try the website, and find out where they get confused. My marketing and finance background also helps me track how students hear about it and what each order earns. The person I’d need alongside me is a dining manager who knows what’s realistic for the staff at closing.”"
+   "I’d lead student outreach and track what happens after someone sees an offer. Which link brought them in? Did they pick up the meal? Did they come back?have already used campus networks for outreach. My marketing and finance coursework helps me think about both getting people to try it and whether the numbers work. The partner I need is someone who knows what happens in the kitchen at closing."
   ]
  },
  {
@@ -324,38 +325,36 @@
    },
    {
     "tag": "$500 in pilot support",
-    "t": "Second, $500 in pilot support: $250 for setup and tracking, $150 for pickup materials, and $100 for student outreach."
+    "t": "Second, $500 in pilot support: $250 for setup and tracking, $150 for pickup materials, and $100 for reaching students."
    },
    {
-    "t": "The first step is an introduction to one Elon dining manager who can review the pickup plan with us. We'd walk through a closing shift together and choose one pickup window worth testing."
+    "t": "Our first step would be to walk through a closing shift with that dining manager and choose one pickup window to test."
    },
    {
-    "t": "Four weeks later, we'd come back with three things: how many meals students picked up, how many came back, and whether the staff want to keep doing it."
+    "t": "Four weeks later, we'd come back with three things: how many meals students picked up, how many buyers came back, and whether the staff would do it again."
    },
    {
     "t": "That tells us whether a second location makes sense. Thank you, and we're happy to take your questions."
    }
   ],
   "notes": [
-   "“I’m asking for $500 in pilot support and an introduction to one Elon dining manager. The first thing I’d do is walk through a closing shift with them and choose one pickup window worth testing. Four weeks later, I’d want to show you how many portions students picked up, how many people came back, and whether the staff would choose to do it again.”",
-   "I’m asking for an introduction to one Elon dining manager and five hundred dollars in pilot support. After four weeks, I’d bring back three things: how many meals students picked up, how many people came back and whether dining staff want to keep doing it. That would tell us whether a second location makes sense."
+   "“We’re asking for $500 and an introduction to one Elon dining manager. We’d put $250 toward setup and tracking, $150 toward pickup materials, and $100 toward reaching students. Our first step would be to walk through a closing shift with that manager and choose one pickup window to test. Four weeks later, we want to be able to tell you how many meals students picked up, how many buyers came back, and whether the staff would do it again.”I’m asking for an introduction to one Elon dining manager and five hundred dollars in pilot support. After four weeks, I’d bring back three things: how many meals students picked up, how many people came back and whether dining staff want to keep doing it. That would tell us whether a second location makes sense."
   ]
  },
  {
   "disc": true,
   "who": "Henry",
   "kicker": "Q&A",
-  "title": "What did your student survey show?",
+  "title": "Saying 'likely' on a survey isn't buying. Why trust it?",
   "lines": [
    {
-    "tag": "Fill in before 9:00",
-    "t": "Our survey got ___ responses, and ___ percent said they would buy a discounted dinner from a campus location."
+    "t": "You're right, and we treat it that way. 101 of 162, 62 percent, said likely or very likely, but only 20 said very likely."
    },
    {
-    "t": "That told us there's interest, but saying yes on a survey isn't the same as paying and showing up on time."
+    "t": "What the survey did tell us is why people would use it, saving money, and what worries them, freshness and safety."
    },
    {
-    "t": "That's why the pilot measures real behavior: paid pickups and repeat buyers, not sign-ups."
+    "t": "That's why the pilot measures behavior instead: portions actually picked up, and buyers who come back."
    }
   ]
  },
@@ -366,16 +365,33 @@
   "title": "Won't students just wait for the discount instead of paying full price?",
   "lines": [
    {
-    "t": "We thought about that. CampusBite only lists surplus, after the regular meal rush, so you can't count on it."
+    "t": "CampusBite only lists surplus after the regular meal rush, so you can't count on it."
    },
    {
-    "t": "Some nights there may be nothing, there are only a few portions, and you don't know what the meal will be until staff post it."
+    "t": "Some nights there may be nothing, there are only a few portions, and you don't know what the meal is until staff post it."
    },
    {
     "t": "If you want a specific dinner at dinnertime, you still buy it at the normal price."
    },
    {
-    "t": "And during the pilot, we'd ask the dining manager whether regular sales at that location changed, so we'd know rather than guess."
+    "t": "And during the pilot we'd ask the dining manager whether regular sales at that location changed, so we'd know rather than guess."
+   }
+  ]
+ },
+ {
+  "disc": true,
+  "who": "Henry",
+  "kicker": "Q&A",
+  "title": "What happens when a student reserves but doesn't show up?",
+  "lines": [
+   {
+    "t": "That's exactly what the pickup codes measure. We compare what's posted, what's reserved, and what's actually confirmed at the counter."
+   },
+   {
+    "t": "If students reserve but miss pickup, the first thing we'd change is the pickup time."
+   },
+   {
+    "t": "And because one location is all we start with, we can tell whether the problem is timing, location, or the offer."
    }
   ]
  },
@@ -389,13 +405,13 @@
     "t": "They could post that food is available, but that doesn't handle the hard part."
    },
    {
-    "t": "CampusBite lets a student reserve and pay before walking over, and staff just check a confirmation at the counter. Nobody has to hold food for people who never show up."
+    "t": "CampusBite lets a student reserve and pay before walking over, and staff just check a pickup code at the counter. Nobody holds food for people who never show."
    },
    {
-    "t": "It also tracks what was posted, what was picked up, and who came back, which is how dining would know if it's worth continuing."
+    "t": "It also tracks what was posted, picked up, and who came back, which is how dining would know it's worth continuing."
    },
    {
-    "t": "And we do the student side: the signs, the group chats, and the alerts."
+    "t": "And we handle the student side: the signs, the group chats, and the alerts."
    }
   ]
  },
@@ -403,19 +419,53 @@
   "disc": true,
   "who": "Henry",
   "kicker": "Q&A",
-  "title": "Sixty cents an order is tiny. Is this a real business?",
+  "title": "Forty cents an order is tiny. Is this a real business?",
   "lines": [
    {
-    "t": "At one location, no, and we say that on the slide: year three is only about $320 in our model."
+    "t": "At one location, no. At 160 pickups it's $64 against $500 in fixed costs, and we say that on the slide."
    },
    {
-    "t": "The business case depends on more locations and more campuses. There were 15.4 million U.S. undergraduates in 2022, and the same surplus problem exists at most of their schools."
+    "t": "The business case depends on more locations and more campuses. There were 15.4 million U.S. undergraduates in 2022, and most schools have the same surplus problem."
    },
    {
-    "t": "Before we scale, the pilot has to prove the per-order costs stay low and students come back."
+    "t": "The pilot comes first because it tells us whether students come back often enough for that to work."
    },
    {
     "t": "If the 15 percent fee doesn't hold up, another option we'd test is a flat monthly fee for the dining location."
+   }
+  ]
+ },
+ {
+  "disc": true,
+  "who": "Henry",
+  "kicker": "Q&A",
+  "title": "How did you pick $4 and a 15 percent fee?",
+  "lines": [
+   {
+    "t": "Four dollars is an example to show the math, not a fixed price. The dining partner sets the actual price."
+   },
+   {
+    "t": "Our survey helps there: 83 people said a 20 to 29 percent discount would interest them, so that's the range we'd suggest."
+   },
+   {
+    "t": "Fifteen percent is our proposed fee. On a four-dollar meal, dining keeps $3.40 and we get 60 cents."
+   }
+  ]
+ },
+ {
+  "disc": true,
+  "who": "Henry",
+  "kicker": "Q&A",
+  "title": "What about food safety? That was your survey's top concern.",
+  "lines": [
+   {
+    "t": "Right, 66 people picked freshness or safety as their biggest concern, so we take it seriously."
+   },
+   {
+    "t": "The food stays with the dining location until pickup, so it follows their existing food-handling rules."
+   },
+   {
+    "t": "Before launching, we'd ask the dining manager which foods they're comfortable offering and what students should know before reserving."
    }
   ]
  },
@@ -429,10 +479,10 @@
     "t": "Supply. If a location doesn't have steady extra portions, or staff don't have time to post them at closing, nothing else matters."
    },
    {
-    "t": "That's why the pilot starts with one location and why the first thing we do is walk through a closing shift with the dining manager."
+    "t": "That's why the pilot starts with one location, and why our first step is walking through a closing shift with the dining manager."
    },
    {
-    "t": "The second risk is students missing pickups, and one location lets us tell whether it's the timing, the place, or the offer."
+    "t": "The second risk is students missing pickups, which the pickup codes will show us."
    }
   ]
  },
@@ -455,38 +505,21 @@
  },
  {
   "disc": true,
-  "who": "Henry",
-  "kicker": "Q&A",
-  "title": "How did you pick $4 and a 15 percent fee?",
-  "lines": [
-   {
-    "t": "Four dollars is an example to show the math, not a fixed price. The dining partner sets the actual price."
-   },
-   {
-    "t": "Fifteen percent is our proposed fee. On a four-dollar meal, dining keeps $3.40 and we get 60 cents."
-   },
-   {
-    "t": "Agreeing on pricing is part of my role with the dining partner, and the pilot will show whether students buy at that price."
-   }
-  ]
- },
- {
-  "disc": true,
   "who": "Ryleigh",
   "kicker": "Q&A",
-  "title": "Why those targets: 160 of 200 portions and 10 of 40 buyers returning?",
+  "title": "Why those targets: 80 percent pickup and 10 of 40 buyers returning?",
   "lines": [
    {
     "t": "They're decision points, not forecasts."
    },
    {
-    "t": "If 80 percent of posted portions get picked up, the supply and the timing work."
+    "t": "If 80 percent of posted portions get picked up, the supply and the timing work. If dining posts 10 bowls and 8 get picked up, that's 80 percent."
    },
    {
     "t": "If at least a quarter of buyers come back for a second order, it's a habit, not just curiosity."
    },
    {
-    "t": "If we hit both, adding a second location makes sense. If not, we fix the process first."
+    "t": "If we hit both, a second location makes sense. If not, we fix the process first."
    }
   ]
  },
@@ -497,39 +530,10 @@
   "title": "How will you spend the $500?",
   "lines": [
    {
-    "t": "$250 for setup and tracking, $150 for pickup materials like signs and QR codes, and $100 for student outreach."
+    "t": "$250 for setup and tracking, $150 for pickup materials like signs and QR codes, and $100 for reaching students."
    },
    {
-    "t": "Our costs are low on purpose. The goal of the money is to learn whether this works, not to build out a big app first."
-   }
-  ]
- },
- {
-  "disc": true,
-  "who": "Henry",
-  "kicker": "Q&A",
-  "title": "What about food safety and liability?",
-  "lines": [
-   {
-    "tag": "Honest answer",
-    "t": "The food stays with the dining location until pickup, so it follows their existing food-handling rules."
-   },
-   {
-    "t": "That's one of the first things we'd confirm with the dining manager before the pilot starts."
-   }
-  ]
- },
- {
-  "disc": true,
-  "who": "Ryleigh",
-  "kicker": "Q&A",
-  "title": "What happens if the pilot misses its targets?",
-  "lines": [
-   {
-    "t": "Then we learn why before we spend more. Because it's one location, we can tell whether the problem was the timing, the location, or the offer."
-   },
-   {
-    "t": "We'd adjust and test again rather than expand."
+    "t": "We're keeping costs low on purpose. The money is for learning whether this works, not for building a big app first."
    }
   ]
  }
